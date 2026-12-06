@@ -1,0 +1,3 @@
+.cahd-brand {display:inline-flex; align-items:center; gap:.6rem; font-family:system-ui,sans-serif; font-weight:600}
+.cahd-brand>span {display:inline-block; border-radius:.35rem; padding:.2rem .45rem; background:#102838; color:#9cdc8d; letter-spacing:.035em; font-weight:850}
+.cahd-brand>span>span {color:#ffac44}
