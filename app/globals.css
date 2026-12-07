@@ -251,3 +251,406 @@ footer{background:#112720;color:#ebf1e9;padding:40px var(--pad) 20px}.footer-mai
     animation: none !important;
   }
 }
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 2rem;
+}
+.value-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, currentColor 3%, transparent);
+}
+.value-icon {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.65rem;
+  background: #2E7D32;
+  color: white;
+  margin-bottom: 0.25rem;
+}
+.value-card h3 {
+  font-size: 1rem;
+  margin: 0;
+}
+.value-card p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0;
+  opacity: 0.85;
+}
+
+.objectives-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 0.5rem 1.5rem;
+  counter-reset: objectives;
+}
+.objectives-list li {
+  position: relative;
+  padding-left: 2.2rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.objectives-list li::before {
+  counter-increment: objectives;
+  content: counter(objectives, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  font-weight: 700;
+  color: #2E7D32;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.opportunity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+.opportunity-card {
+  border-radius: 0.85rem;
+  overflow: hidden;
+  background: color-mix(in srgb, currentColor 4%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  display: flex;
+  flex-direction: column;
+}
+.opportunity-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.opportunity-card-body {
+  padding: 1rem 1.15rem;
+}
+.opportunity-card-body h3 {
+  font-size: 1rem;
+  margin: 0 0 0.35rem;
+}
+.opportunity-card-body p {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  margin: 0;
+  opacity: 0.85;
+}
+
+.partners-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+  align-items: center;
+}
+.partner-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-radius: 0.65rem;
+  background: #fff;
+}
+.partner-card img {
+  max-width: 100%;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+[data-theme='dark'] .partner-card {
+  background: #1a1f24;
+  border-color: rgba(255,255,255,0.12);
+}
+
+
+/* ============================================================
+   FULL-WIDTH SECTIONS — VALUES & OBJECTIVES
+   ============================================================ */
+
+/* Shared full-bleed wrapper */
+.values-section,
+.objectives-section {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  padding: 3rem 0;
+}
+
+.values-section {
+  background: color-mix(in srgb, #2E7D32 6%, transparent);
+}
+
+.objectives-section {
+  background: color-mix(in srgb, #1E3A8A 5%, transparent);
+}
+
+.values-inner,
+.objectives-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+}
+
+.section-title {
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+  margin: 0 0 2rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+[dir='rtl'] .section-title {
+  text-align: right;
+}
+
+/* ------------------------------------------------------------
+   CORE VALUES — full-width, evenly spaced cards
+   ------------------------------------------------------------ */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.value-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.5rem 1.4rem;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+  background: color-mix(in srgb, currentColor 3%, transparent);
+  backdrop-filter: blur(6px);
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, #2E7D32 40%, transparent);
+  box-shadow: 0 10px 28px -12px rgba(46, 125, 50, 0.35);
+}
+
+.value-icon {
+  width: 48px;
+  height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: linear-gradient(135deg, #2E7D32, #1E3A8A);
+  color: #fff;
+  margin-bottom: 0.35rem;
+  box-shadow: 0 6px 16px -6px rgba(30, 58, 138, 0.4);
+}
+
+.value-card h3 {
+  font-size: 1.02rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.value-card p {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0;
+  opacity: 0.85;
+}
+
+/* ------------------------------------------------------------
+   STRATEGIC OBJECTIVES — glassy rectangles with big numeric badge
+   ------------------------------------------------------------ */
+.objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.1rem;
+  width: 100%;
+}
+
+.objective-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 1.25rem 1.25rem;
+  border-radius: 0.9rem;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, currentColor 5%, transparent),
+    color-mix(in srgb, currentColor 2%, transparent)
+  );
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 4px 18px -10px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+  overflow: hidden;
+}
+
+.objective-card::before {
+  /* subtle diagonal sheen */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.06) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.objective-card:hover {
+  border-color: color-mix(in srgb, #1E3A8A 45%, transparent);
+  transform: translateY(-2px);
+}
+
+.objective-num {
+  flex-shrink: 0;
+  width: 58px;
+  height: 58px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.85rem;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+  background: linear-gradient(135deg, #1E3A8A 0%, #2E7D32 100%);
+  box-shadow: 0 8px 22px -8px rgba(30, 58, 138, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.objective-num::after {
+  /* faint ring for depth */
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.objective-text {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+[dir='rtl'] .objective-card {
+  padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+}
+[dir='rtl'] .objective-text {
+  text-align: right;
+}
+
+/* Dark theme tweaks */
+[data-theme='dark'] .values-section {
+  background: color-mix(in srgb, #2E7D32 10%, transparent);
+}
+[data-theme='dark'] .objectives-section {
+  background: color-mix(in srgb, #1E3A8A 10%, transparent);
+}
+[data-theme='dark'] .objective-card {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.01)
+  );
+  border-color: rgba(255, 255, 255, 0.1);
+}
+[data-theme='dark'] .value-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ------------------------------------------------------------
+   Responsive behaviour
+   ------------------------------------------------------------ */
+
+/* Medium screens — tighten spacing, allow 2 cols for values */
+@media (max-width: 1024px) {
+  .values-section,
+  .objectives-section {
+    padding: 2.5rem 0;
+  }
+  .values-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .objectives-grid {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  .objective-num {
+    width: 52px;
+    height: 52px;
+    font-size: 1.2rem;
+  }
+}
+
+/* Small screens — single column, tighter padding */
+@media (max-width: 640px) {
+  .values-section,
+  .objectives-section {
+    padding: 2rem 0;
+  }
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+  .value-card {
+    padding: 1.25rem 1.15rem;
+  }
+  .objective-card {
+    padding: 1rem 1.1rem;
+    gap: 0.85rem;
+  }
+  .objective-num {
+    width: 46px;
+    height: 46px;
+    font-size: 1.05rem;
+    border-radius: 0.7rem;
+  }
+  .objective-text {
+    font-size: 0.9rem;
+  }
+  .section-title {
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .value-card,
+  .objective-card {
+    transition: none;
+  }
+  .value-card:hover,
+  .objective-card:hover {
+    transform: none;
+  }
+}

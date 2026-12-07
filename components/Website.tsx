@@ -34,6 +34,7 @@ import { pages, programmes } from "../data/content";
 import ActionForm from "./ActionForm";
 import Analytics from "./Analytics";
 import ContactLayout from "./ContactLayout";
+import ValuesGrid from "./ValuesGrid";
 
 type Item = {
   id: string;
@@ -61,6 +62,18 @@ type Item = {
   mapUrl?: string;
   whatsapp?: string;
   socialLinks?: { url: string; label: string }[];
+};
+
+type PageExtras = {
+  values?: { key: string; title: [string, string]; body: [string, string] }[];
+  objectives?: [string, string][];
+  partners?: { name: string; logo: string; url?: string }[];
+  opportunities?: {
+    key: string;
+    title: [string, string];
+    body: [string, string];
+    image: string;
+  }[];
 };
 
 const icons = [
@@ -133,8 +146,6 @@ function useContent(section: string, lang: string) {
     const abort = new AbortController();
     setItems([]);
 
-    // Attach a synchronous rejection sink so an abort in the microtask gap
-    // before `await` resumes can never leak to window.onunhandledrejection.
     const request = fetch(
       "/api/content?lang=" + lang + (section ? "&section=" + section : ""),
       { signal: abort.signal },
@@ -158,7 +169,7 @@ function useContent(section: string, lang: string) {
       try {
         abort.abort();
       } catch {
-        // Some environments throw synchronously here — swallow on teardown.
+        /* swallow on teardown */
       }
     };
   }, [section, lang]);
@@ -305,7 +316,7 @@ export default function Website({ path }: { path: string[] }) {
   const hasResults = pageMatches.length > 0 || matchingContent.length > 0;
 
   const story = slides[slide];
-  const page = pages[key];
+  const page = pages[key] as (typeof pages)[string] & PageExtras;
   const program =
     key === "programmes" ? programmes.find((p) => p.slug === path[1]) : null;
 
@@ -805,9 +816,11 @@ export default function Website({ path }: { path: string[] }) {
                   <>
                     {key === "programmes" && cards(true)}
                     {key === "reports" && documentCard}
+
                     {records(entries)}
                     {key === "news" && records(gallery)}
 
+                    {/* Page body sections */}
                     {page.sections.length > 0 && (
                       <div className="page-sections">
                         {page.sections
@@ -825,12 +838,137 @@ export default function Website({ path }: { path: string[] }) {
                       </div>
                     )}
 
-                    {/* Contact form is handled above; only donate & safeguarding here */}
+                    {/* ===== Core Values (about page) — full width ===== */}
+                    {page.values && page.values.length > 0 && (
+                      <section className="values-section">
+                        <div className="values-inner">
+                          <h2 className="section-title">
+                            {t("Our core values", "قيمنا الأساسية")}
+                          </h2>
+                          <ValuesGrid values={page.values} lang={lang} />
+                        </div>
+                      </section>
+                    )}
+
+                    {/* ===== Strategic Objectives (about page) — full width glassy cards ===== */}
+                    {page.objectives && page.objectives.length > 0 && (
+                      <section className="objectives-section">
+                        <div className="objectives-inner">
+                          <h2 className="section-title">
+                            {t(
+                              "Our strategic objectives",
+                              "أهدافنا الاستراتيجية",
+                            )}
+                          </h2>
+                          <div className="objectives-grid">
+                            {page.objectives.map((o, n) => (
+                              <article className="objective-card" key={n}>
+                                <span
+                                  className="objective-num"
+                                  aria-hidden="true"
+                                >
+                                  {String(n + 1).padStart(2, "0")}
+                                </span>
+                                <p className="objective-text">{o[i]}</p>
+                              </article>
+                            ))}
+                          </div>
+                        </div>
+                      </section>
+                    )}
+
+                  
+                    {/* ===== Development partners (partners page) ===== */}
+                    {page.partners && page.partners.length > 0 && (
+                      <section className="page-sections">
+                        <article>
+                          <h2>
+                            {t(
+                              "Our development partners",
+                              "شركاؤنا في التنمية",
+                            )}
+                          </h2>
+                          <div className="partners-row">
+                            {page.partners.map((p) => (
+                              <div className="partner-card" key={p.name}>
+                                <img src={p.logo} alt={p.name} loading="lazy" />
+                              </div>
+                            ))}
+                          </div>
+                        </article>
+                      </section>
+                    )}
+
+                    {/* ===== Partnership opportunities (partners page) ===== */}
+                    {key === "partners" &&
+                      page.opportunities &&
+                      page.opportunities.length > 0 && (
+                        <section className="page-sections">
+                          <article>
+                            <h2>
+                              {t("Partnership opportunities", "فرص الشراكة")}
+                            </h2>
+                            <div className="opportunity-grid">
+                              {page.opportunities.map((o) => (
+                                <div className="opportunity-card" key={o.key}>
+                                  <img src={o.image} alt="" loading="lazy" />
+                                  <div className="opportunity-card-body">
+                                    <h3>{o.title[i]}</h3>
+                                    <p>{o.body[i]}</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </article>
+                        </section>
+                      )}
+
+                    {/* ===== Partnership enquiry form (partners page) ===== */}
+                    {key === "partners" && (
+                      <section className="page-sections">
+                        <article>
+                          <h2>
+                            {t("Partnership enquiry", "استفسار عن الشراكة")}
+                          </h2>
+                          <p>
+                            {t(
+                              "Interested in working with CAHD? Share a few details and our partnerships team will get in touch.",
+                              "هل أنت مهتم بالعمل مع المنظمة؟ شارك بعض التفاصيل وسيتواصل معك فريق الشراكات.",
+                            )}
+                          </p>
+                          <ActionForm kind="contact" lang={lang} />
+                        </article>
+                      </section>
+                    )}
+
+                    {/* ===== Careers — three opportunity types ===== */}
+                    {key === "careers" &&
+                      page.opportunities &&
+                      page.opportunities.length > 0 && (
+                        <section className="page-sections">
+                          <article>
+                            <h2>
+                              {t("Opportunities at CAHD", "الفرص في المنظمة")}
+                            </h2>
+                            <div className="opportunity-grid">
+                              {page.opportunities.map((o) => (
+                                <div className="opportunity-card" key={o.key}>
+                                  <img src={o.image} alt="" loading="lazy" />
+                                  <div className="opportunity-card-body">
+                                    <h3>{o.title[i]}</h3>
+                                    <p>{o.body[i]}</p>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </article>
+                        </section>
+                      )}
+
+                    {/* Forms for donate & safeguarding only */}
                     {(["donate", "safeguarding"] as string[]).includes(key) && (
                       <ActionForm
-                        kind={
-                          key === "safeguarding" ? "complaint" : "donate"
-                        }
+                        kind={key === "safeguarding" ? "complaint" : "donate"}
                         lang={lang}
                       />
                     )}
