@@ -1,12 +1,10 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": [
-      "dom",
-      "dom.iterable",
-      "esnext"
-    ],
+    "lib": ["dom", "dom.iterable", "esnext"],
     "strict": true,
+    "allowImportingTsExtensions": true,
+    "paths": { "@/*": ["./*"] },
     "noEmit": true,
     "skipLibCheck": true,
     "esModuleInterop": true,
@@ -30,12 +28,13 @@
     "components/**/*.tsx",
     "data/**/*.ts",
     "proxy.ts",
+    "sanity/**/*.ts",
+    "sanity/**/*.tsx",
+    "lib/**/*.ts",
+    "sanity*.ts",
+    "sanity*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": [
-    "node_modules",
-    "app/studio",
-    "dist"
-  ]
+  "exclude": ["node_modules", "studio", "dist"]
 }

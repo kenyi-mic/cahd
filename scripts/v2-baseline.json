@@ -1,0 +1,693 @@
+[
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-about",
+    "title": { "_type": "localized", "en": "About us", "ar": "من نحن" },
+    "slug": { "_type": "slug", "current": "about" },
+    "summary": {
+      "_type": "localized",
+      "en": "Community Action for Health & Development is a South Sudanese national non-profit founded in 2021 and based in Juba.",
+      "ar": "منظمة العمل المجتمعي من أجل الصحة والتنمية هي منظمة وطنية غير ربحية تأسست في جنوب السودان عام 2021، ويقع مقرها في جوبا."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 0,
+    "date": "2026-12-13",
+    "localImage": "/images/p1.webp",
+    "panels": [
+      {
+        "_type": "panel",
+        "_key": "section0",
+        "title": { "_type": "localized", "en": "Our vision", "ar": "رؤيتنا" },
+        "body": {
+          "_type": "localized",
+          "en": "Healthy, resilient and self-reliant communities. We envision communities where everyone can access essential services, protection, knowledge and opportunities.",
+          "ar": "مجتمعات تتمتع بالصحة والقدرة على الصمود والاعتماد على الذات. ونتطلع إلى أن يحصل الجميع على الخدمات الأساسية والحماية والمعرفة والفرص."
+        }
+      },
+      {
+        "_type": "panel",
+        "_key": "section1",
+        "title": { "_type": "localized", "en": "Our mission", "ar": "رسالتنا" },
+        "body": {
+          "_type": "localized",
+          "en": "We empower communities through inclusive health, development and humanitarian interventions that improve wellbeing, strengthen resilience and support community-led development.",
+          "ar": "نعمل على تمكين المجتمعات من خلال تدخلات صحية وتنموية وإنسانية شاملة تحسّن الرفاه وتعزز القدرة على الصمود وتدعم التنمية التي تقودها المجتمعات المحلية."
+        }
+      },
+      {
+        "_type": "panel",
+        "_key": "section2",
+        "title": {
+          "_type": "localized",
+          "en": "Values and objectives",
+          "ar": "القيم والأهداف"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "Humanity, equity, accountability, transparency, integrity, participation, inclusion, respect, sustainability and professionalism guide our work. Our priorities include stronger local health systems, safe water, nutrition, women’s and youth participation, protection and peacebuilding.",
+          "ar": "تقود عملنا قيم الإنسانية والإنصاف والمساءلة والشفافية والنزاهة والمشاركة والشمول والاحترام والاستدامة والمهنية. وتشمل أولوياتنا تعزيز النظم الصحية المحلية والمياه المأمونة والتغذية ومشاركة النساء والشباب والحماية وبناء السلام."
+        }
+      },
+      {
+        "_type": "panel",
+        "_key": "section3",
+        "title": {
+          "_type": "localized",
+          "en": "Governance and leadership",
+          "ar": "الحوكمة والقيادة"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "The General Assembly is CAHD’s highest decision-making body. Board Chairperson Data Alex Augustino leads the Board’s strategic oversight. Executive Director Yanani Richard Jimmy heads the Secretariat, which oversees daily operations, programme teams and support functions.",
+          "ar": "الجمعية العامة هي أعلى هيئة لصنع القرار في المنظمة. ويرأس داتا أليكس أوغستينو مجلس الإدارة الذي يتولى الإشراف الاستراتيجي. ويقود المدير التنفيذي ياناني ريتشارد جيمي الأمانة التنفيذية التي تشرف على العمليات اليومية وفرق البرامج ووحدات الدعم."
+        }
+      },
+      {
+        "_type": "panel",
+        "_key": "section4",
+        "title": {
+          "_type": "localized",
+          "en": "Registration",
+          "ar": "التسجيل"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "CAHD is a national, non-profit, non-political organisation. Its organisational profile records registration number 3928, first registered on 14 January 2022 and renewed on 26 November 2026.",
+          "ar": "المنظمة وطنية وغير ربحية وغير سياسية. ووفقاً لملفها التعريفي سُجلت برقم 3928 في 14 يناير 2022، وجُدد تسجيلها في 26 نوفمبر 2026."
+        }
+      }
+    ]
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-programmes",
+    "title": { "_type": "localized", "en": "Our programmes", "ar": "برامجنا" },
+    "slug": { "_type": "slug", "current": "programmes" },
+    "summary": {
+      "_type": "localized",
+      "en": "Seven areas of work connect health, protection and opportunity across South Sudan.",
+      "ar": "تربط سبعة مجالات عمل بين الصحة والحماية والفرص في جنوب السودان."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 1,
+    "date": "2026-12-13",
+    "localImage": "/images/p2.webp",
+    "panels": []
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-projects",
+    "title": {
+      "_type": "localized",
+      "en": "Projects & activities",
+      "ar": "المشروعات والأنشطة"
+    },
+    "slug": { "_type": "slug", "current": "projects" },
+    "summary": {
+      "_type": "localized",
+      "en": "Explore project locations, activities and results as they are published by CAHD.",
+      "ar": "تعرّف على مواقع المشروعات وأنشطتها ونتائجها عند نشرها من قِبل المنظمة."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 2,
+    "date": "2026-12-13",
+    "localImage": "/images/p3.webp",
+    "panels": [
+      {
+        "_type": "panel",
+        "_key": "section0",
+        "title": {
+          "_type": "localized",
+          "en": "How projects are selected",
+          "ar": "كيف نختار المشروعات"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "CAHD considers community needs, local consultations, funding and regulatory approvals when planning work in a county or state. Visit our programmes to explore our areas of focus.",
+          "ar": "تستند المنظمة في تخطيط عملها بالولايات والمقاطعات إلى احتياجات المجتمع والمشاورات المحلية والتمويل والموافقات التنظيمية. يمكنك زيارة صفحة البرامج للتعرّف على مجالات عملنا."
+        }
+      }
+    ]
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-impact",
+    "title": { "_type": "localized", "en": "Our impact", "ar": "أثرنا" },
+    "slug": { "_type": "slug", "current": "impact" },
+    "summary": {
+      "_type": "localized",
+      "en": "Community feedback and evidence guide how CAHD measures change.",
+      "ar": "توجّه آراء المجتمع والأدلة طريقة قياس التغيّر في عمل المنظمة."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 3,
+    "date": "2026-12-13",
+    "localImage": "/images/p4.webp",
+    "panels": [
+      {
+        "_type": "panel",
+        "_key": "section0",
+        "title": {
+          "_type": "localized",
+          "en": "What we measure",
+          "ar": "ما الذي نقيسه"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "We track activities and outcomes against programme objectives. Indicators may cover people reached, women and children supported, communities served and access to health or development services.",
+          "ar": "نتابع الأنشطة والنتائج مقارنة بأهداف البرامج. وقد تشمل المؤشرات عدد المستفيدين والنساء والأطفال الذين تلقوا الدعم والمجتمعات المخدومة ومدى الوصول إلى خدمات الصحة والتنمية."
+        }
+      },
+      {
+        "_type": "panel",
+        "_key": "section1",
+        "title": {
+          "_type": "localized",
+          "en": "Learning with communities",
+          "ar": "التعلم مع المجتمعات"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "Consultations, community committees and participatory monitoring help identify gaps. Families and community members can share feedback through our accountability page.",
+          "ar": "تساعد المشاورات واللجان المجتمعية والمتابعة التشاركية على تحديد الثغرات. ويمكن للأسر وأفراد المجتمع مشاركة آرائهم عبر صفحة المساءلة."
+        }
+      }
+    ]
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-reports",
+    "title": {
+      "_type": "localized",
+      "en": "Reports & publications",
+      "ar": "التقارير والمنشورات"
+    },
+    "slug": { "_type": "slug", "current": "reports" },
+    "summary": {
+      "_type": "localized",
+      "en": "Read CAHD’s organisational profile and browse documents approved for publication.",
+      "ar": "اقرأ الملف التعريفي للمنظمة وتصفّح الوثائق المعتمدة للنشر."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 4,
+    "date": "2026-12-13",
+    "localImage": "/images/p5.webp",
+    "panels": []
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-partners",
+    "title": {
+      "_type": "localized",
+      "en": "Partners & donors",
+      "ar": "الشركاء والجهات المانحة"
+    },
+    "slug": { "_type": "slug", "current": "partners" },
+    "summary": {
+      "_type": "localized",
+      "en": "We welcome partnerships that strengthen community-led work in South Sudan.",
+      "ar": "نرحّب بالشراكات التي تعزّز العمل بقيادة المجتمعات المحلية في جنوب السودان."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 5,
+    "date": "2026-12-13",
+    "localImage": "/images/p6.webp",
+    "panels": [
+      {
+        "_type": "panel",
+        "_key": "section0",
+        "title": {
+          "_type": "localized",
+          "en": "Explore a partnership",
+          "ar": "فرص الشراكة"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "CAHD seeks collaboration with community groups, public institutions, civil society organisations, researchers and donors. Contact the Juba office with your area of interest and the community or programme you hope to support.",
+          "ar": "تسعى المنظمة للتعاون مع المجموعات المجتمعية والمؤسسات العامة ومنظمات المجتمع المدني والباحثين والجهات المانحة. تواصل مع مكتب جوبا واذكر مجال اهتمامك والمجتمع أو البرنامج الذي تود دعمه."
+        }
+      }
+    ]
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-news",
+    "title": {
+      "_type": "localized",
+      "en": "News & updates",
+      "ar": "الأخبار والمستجدات"
+    },
+    "slug": { "_type": "slug", "current": "news" },
+    "summary": {
+      "_type": "localized",
+      "en": "Announcements, events and field updates from Community Action for Health & Development.",
+      "ar": "إعلانات وفعاليات وأخبار ميدانية من منظمة العمل المجتمعي من أجل الصحة والتنمية."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 6,
+    "date": "2026-12-13",
+    "localImage": "/images/p7.webp",
+    "panels": []
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-contact",
+    "title": { "_type": "localized", "en": "Contact us", "ar": "اتصل بنا" },
+    "slug": { "_type": "slug", "current": "contact" },
+    "summary": {
+      "_type": "localized",
+      "en": "Get in touch with our team in Juba about programmes, partnerships and general enquiries.",
+      "ar": "تواصل مع فريقنا في جوبا للاستفسار عن البرامج والشراكات والمسائل العامة."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 7,
+    "date": "2026-12-13",
+    "localImage": "/images/p1.webp",
+    "panels": [
+      {
+        "_type": "panel",
+        "_key": "section0",
+        "title": {
+          "_type": "localized",
+          "en": "Head office",
+          "ar": "المقر الرئيسي"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "Nyakuron West Extension, Block 3, Juba, Republic of South Sudan.",
+          "ar": "امتداد نياكورون غرب، المربع 3، جوبا، جمهورية جنوب السودان."
+        }
+      },
+      {
+        "_type": "panel",
+        "_key": "section1",
+        "title": { "_type": "localized", "en": "Telephone", "ar": "الهاتف" },
+        "body": {
+          "_type": "localized",
+          "en": "+211 914 513 900 / +211 911 858 609",
+          "ar": "+211 914 513 900 / +211 911 858 609"
+        }
+      },
+      {
+        "_type": "panel",
+        "_key": "section2",
+        "title": {
+          "_type": "localized",
+          "en": "Email",
+          "ar": "البريد الإلكتروني"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "info@infocahd.org",
+          "ar": "info@infocahd.org"
+        }
+      }
+    ]
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-careers",
+    "title": { "_type": "localized", "en": "Work with us", "ar": "اعمل معنا" },
+    "slug": { "_type": "slug", "current": "careers" },
+    "summary": {
+      "_type": "localized",
+      "en": "Explore employment, volunteering and internship opportunities with CAHD.",
+      "ar": "اكتشف فرص العمل والتطوع والتدريب لدى المنظمة."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 8,
+    "date": "2026-12-13",
+    "localImage": "/images/careers/careers.webp",
+    "panels": [
+      {
+        "_type": "panel",
+        "_key": "section0",
+        "title": {
+          "_type": "localized",
+          "en": "Applications and enquiries",
+          "ar": "الطلبات والاستفسارات"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "Each advertised role will include its requirements, closing date and application instructions. For general questions about volunteering or internships, contact the Juba office and describe your area of interest.",
+          "ar": "يتضمن كل إعلان شروط الوظيفة والموعد النهائي وطريقة التقديم. للاستفسارات العامة حول التطوع أو التدريب، تواصل مع مكتب جوبا واذكر مجال اهتمامك."
+        }
+      }
+    ]
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-safeguarding",
+    "title": {
+      "_type": "localized",
+      "en": "Accountability & safeguarding",
+      "ar": "المساءلة والصون"
+    },
+    "slug": { "_type": "slug", "current": "safeguarding" },
+    "summary": {
+      "_type": "localized",
+      "en": "Share feedback or raise a concern about CAHD’s work, staff, volunteers or partners.",
+      "ar": "شارك رأيك أو أبلغ عن مخاوف تتعلق بعمل المنظمة أو موظفيها أو متطوعيها أو شركائها."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 9,
+    "date": "2026-12-13",
+    "localImage": "/images/p3.webp",
+    "panels": [
+      {
+        "_type": "panel",
+        "_key": "section0",
+        "title": {
+          "_type": "localized",
+          "en": "Protection from sexual exploitation and abuse",
+          "ar": "الحماية من الاستغلال والانتهاك الجنسيين"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "CAHD has zero tolerance for sexual exploitation, abuse and harassment. Its safeguarding commitments apply to staff, volunteers, partners and programme activities.",
+          "ar": "لا تتسامح المنظمة مع الاستغلال أو الانتهاك أو التحرش الجنسي. وتسري التزامات الصون على الموظفين والمتطوعين والشركاء والأنشطة البرنامجية."
+        }
+      },
+      {
+        "_type": "panel",
+        "_key": "section1",
+        "title": {
+          "_type": "localized",
+          "en": "Child safeguarding and conduct",
+          "ar": "صون الأطفال وقواعد السلوك"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "Staff and volunteers are expected to protect children from harm and treat community members with dignity. Concerns can relate to conduct during recruitment, field activities, data collection or communications.",
+          "ar": "يُنتظر من الموظفين والمتطوعين حماية الأطفال من الأذى ومعاملة أفراد المجتمع بكرامة. ويمكن أن تتعلق البلاغات بالسلوك أثناء التوظيف أو الأنشطة الميدانية أو جمع البيانات أو التواصل."
+        }
+      },
+      {
+        "_type": "panel",
+        "_key": "section2",
+        "title": {
+          "_type": "localized",
+          "en": "Your privacy when reporting",
+          "ar": "خصوصيتك عند الإبلاغ"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "Share only what is needed to describe your concern. Please leave out children’s names, identity numbers, medical records and other sensitive details. CAHD’s profile commits the organisation to confidentiality and protection from retaliation for good-faith reports.",
+          "ar": "شارك فقط ما يلزم لشرح مخاوفك. يرجى تجنّب ذكر أسماء الأطفال وأرقام الهوية والسجلات الطبية وأي تفاصيل حساسة أخرى. وتلتزم المنظمة وفق ملفها التعريفي بالسرية وحماية من يبلّغ بحسن نية من الانتقام."
+        }
+      }
+    ]
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-donate",
+    "title": { "_type": "localized", "en": "Donate", "ar": "تبرّع" },
+    "slug": { "_type": "slug", "current": "donate" },
+    "summary": {
+      "_type": "localized",
+      "en": "Support community-led health and development in South Sudan.",
+      "ar": "ادعم الصحة والتنمية بقيادة المجتمعات المحلية في جنوب السودان."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 10,
+    "date": "2026-12-13",
+    "localImage": "/images/p4.webp",
+    "panels": [
+      {
+        "_type": "panel",
+        "_key": "section0",
+        "title": {
+          "_type": "localized",
+          "en": "How donations support our mission",
+          "ar": "كيف تدعم التبرعات رسالتنا"
+        },
+        "body": {
+          "_type": "localized",
+          "en": "CAHD uses donations and grants to advance its mission and approved programmes. For institutional giving or a programme-specific partnership, please contact our team.",
+          "ar": "تستخدم المنظمة التبرعات والمنح لدعم رسالتها وبرامجها المعتمدة. للتبرعات المؤسسية أو الشراكة في برنامج معين، يرجى التواصل مع فريقنا."
+        }
+      }
+    ]
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-home",
+    "title": {
+      "_type": "localized",
+      "en": "Healthier communities. Stronger futures.",
+      "ar": "مجتمعات أكثر صحة ومستقبل أقوى."
+    },
+    "slug": { "_type": "slug", "current": "home" },
+    "summary": {
+      "_type": "localized",
+      "en": "Working alongside communities in South Sudan to improve health, protect dignity and build lasting livelihoods.",
+      "ar": "نعمل مع مجتمعات جنوب السودان لتحسين الصحة وصون الكرامة وبناء سبل عيش مستدامة."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 11,
+    "date": "2026-12-13",
+    "localImage": "/images/hero.webp",
+    "panels": []
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-team",
+    "title": { "_type": "localized", "en": "Our team", "ar": "فريقنا" },
+    "slug": { "_type": "slug", "current": "team" },
+    "summary": {
+      "_type": "localized",
+      "en": "Meet the people behind our work in South Sudan.",
+      "ar": "تعرّف على الأشخاص الذين يقفون خلف عملنا في جنوب السودان."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 12,
+    "date": "2026-12-13",
+    "localImage": "/images/p6.webp",
+    "panels": []
+  },
+  {
+    "_type": "landing",
+    "_id": "cahd-landing-gallery",
+    "title": { "_type": "localized", "en": "Gallery", "ar": "المعرض" },
+    "slug": { "_type": "slug", "current": "gallery" },
+    "summary": {
+      "_type": "localized",
+      "en": "Photographs and films from our work.",
+      "ar": "صور وأفلام من عملنا."
+    },
+    "category": "Page",
+    "approved": true,
+    "order": 13,
+    "date": "2026-12-13",
+    "localImage": "/images/p7.webp",
+    "panels": []
+  },
+  {
+    "_type": "programmes",
+    "_id": "cahd-programmes-health-and-nutrition",
+    "title": {
+      "_type": "localized",
+      "en": "Health & Nutrition",
+      "ar": "الصحة والتغذية"
+    },
+    "slug": { "_type": "slug", "current": "health-and-nutrition" },
+    "summary": {
+      "_type": "localized",
+      "en": "Connecting families with health information, nutritious food and care close to home.",
+      "ar": "ربط الأسر بالمعلومات الصحية والغذاء المغذي وخدمات الرعاية القريبة منها."
+    },
+    "category": "Health and nutrition",
+    "approved": true,
+    "order": 0,
+    "date": "2026-12-13",
+    "body": {
+      "_type": "localized",
+      "en": "Our priorities include maternal and newborn health, child and adolescent health, nutrition and mental wellbeing. Community health workers can help families recognise when to seek care and connect them with local services. Nutrition education, screening and referrals are part of this approach.",
+      "ar": "تشمل أولوياتنا صحة الأمهات والمواليد والأطفال والمراهقين، إلى جانب التغذية والصحة النفسية. ويساعد العاملون الصحيون المجتمعيون الأسر على معرفة متى تحتاج إلى الرعاية وكيفية الوصول إلى الخدمات المحلية. ويشمل هذا النهج التثقيف الغذائي والفحص والإحالة."
+    },
+    "localImage": "/images/p1.webp"
+  },
+  {
+    "_type": "programmes",
+    "_id": "cahd-programmes-water-sanitation-and-hygiene",
+    "title": {
+      "_type": "localized",
+      "en": "Water, Sanitation & Hygiene",
+      "ar": "المياه والصرف الصحي والنظافة الصحية"
+    },
+    "slug": { "_type": "slug", "current": "water-sanitation-and-hygiene" },
+    "summary": {
+      "_type": "localized",
+      "en": "Helping households and schools improve access to safe water and sanitation.",
+      "ar": "مساندة الأسر والمدارس في تحسين الوصول إلى المياه المأمونة وخدمات الصرف الصحي."
+    },
+    "category": "WASH",
+    "approved": true,
+    "order": 1,
+    "date": "2026-12-13",
+    "body": {
+      "_type": "localized",
+      "en": "Community-led sanitation, hygiene education and menstrual health are priorities in our WASH programme. Local committees can help identify access barriers, care for water facilities and involve families in decisions about shared services.",
+      "ar": "تُعطى الأولوية في برنامجنا لمبادرات الصرف الصحي التي يقودها المجتمع والتثقيف بشأن النظافة وصحة الدورة الشهرية. ويمكن للجان المحلية تحديد عوائق الوصول إلى المياه والمساهمة في صيانة المرافق وإشراك الأسر في القرارات المتعلقة بالخدمات المشتركة."
+    },
+    "localImage": "/images/p2.webp"
+  },
+  {
+    "_type": "programmes",
+    "_id": "cahd-programmes-education-and-early-childhood",
+    "title": {
+      "_type": "localized",
+      "en": "Education & Early Childhood Development",
+      "ar": "التعليم وتنمية الطفولة المبكرة"
+    },
+    "slug": { "_type": "slug", "current": "education-and-early-childhood" },
+    "summary": {
+      "_type": "localized",
+      "en": "Supporting learning in childhood and building practical skills for young people.",
+      "ar": "دعم التعلم منذ الطفولة وتنمية المهارات العملية لدى الشباب."
+    },
+    "category": "Education",
+    "approved": true,
+    "order": 2,
+    "date": "2026-12-13",
+    "body": {
+      "_type": "localized",
+      "en": "Our education work connects learning with participation in community life. Priorities include educational support for children and adolescents, mentorship, digital literacy, vocational skills and opportunities for young people to lead.",
+      "ar": "يربط عملنا في مجال التعليم بين التعلم والمشاركة في الحياة المجتمعية. وتشمل أولوياتنا دعم تعليم الأطفال والمراهقين والإرشاد ومحو الأمية الرقمية والتدريب المهني وإتاحة فرص القيادة للشباب."
+    },
+    "localImage": "/images/p3.webp"
+  },
+  {
+    "_type": "programmes",
+    "_id": "cahd-programmes-livelihoods-and-resilience",
+    "title": {
+      "_type": "localized",
+      "en": "Livelihoods & Resilience",
+      "ar": "سبل العيش والقدرة على الصمود"
+    },
+    "slug": { "_type": "slug", "current": "livelihoods-and-resilience" },
+    "summary": {
+      "_type": "localized",
+      "en": "Supporting the skills, savings and local markets that households rely on.",
+      "ar": "دعم المهارات والادخار والأسواق المحلية التي تعتمد عليها الأسر."
+    },
+    "category": "Livelihoods",
+    "approved": true,
+    "order": 3,
+    "date": "2026-12-13",
+    "body": {
+      "_type": "localized",
+      "en": "Smallholder farmers, women farmers and young entrepreneurs are among the groups this programme prioritises. Possible activities include agricultural training, community savings, links to markets and planning for climate-related disruptions.",
+      "ar": "يعطي هذا البرنامج الأولوية لصغار المزارعين والمزارعات ورواد الأعمال الشباب. وتشمل الأنشطة الممكنة التدريب الزراعي والادخار المجتمعي وربط المنتجين بالأسواق والتخطيط لمواجهة الاضطرابات المرتبطة بالمناخ."
+    },
+    "localImage": "/images/p4.webp"
+  },
+  {
+    "_type": "programmes",
+    "_id": "cahd-programmes-gender-equality-and-inclusion",
+    "title": {
+      "_type": "localized",
+      "en": "Gender Equality & Social Inclusion",
+      "ar": "المساواة بين الجنسين والإدماج الاجتماعي"
+    },
+    "slug": { "_type": "slug", "current": "gender-equality-and-inclusion" },
+    "summary": {
+      "_type": "localized",
+      "en": "Making community decisions and services more accessible to everyone.",
+      "ar": "تيسير مشاركة الجميع في القرارات المجتمعية ووصولهم إلى الخدمات."
+    },
+    "category": "Gender and inclusion",
+    "approved": true,
+    "order": 4,
+    "date": "2026-12-13",
+    "body": {
+      "_type": "localized",
+      "en": "We encourage the participation of women and girls and the inclusion of people with disabilities. Priorities include removing barriers to services, reducing discrimination and strengthening safe ways to raise concerns or seek referrals.",
+      "ar": "نشجع مشاركة النساء والفتيات وإدماج الأشخاص ذوي الإعاقة. ومن أولوياتنا تذليل عوائق الوصول إلى الخدمات والحد من التمييز وتعزيز السبل الآمنة للإبلاغ عن المخاوف وطلب الإحالة."
+    },
+    "localImage": "/images/p5.webp"
+  },
+  {
+    "_type": "programmes",
+    "_id": "cahd-programmes-child-protection",
+    "title": {
+      "_type": "localized",
+      "en": "Child Protection",
+      "ar": "حماية الطفل"
+    },
+    "slug": { "_type": "slug", "current": "child-protection" },
+    "summary": {
+      "_type": "localized",
+      "en": "Placing children’s safety and dignity at the heart of community work.",
+      "ar": "وضع سلامة الأطفال وكرامتهم في صميم العمل المجتمعي."
+    },
+    "category": "Child protection",
+    "approved": true,
+    "order": 5,
+    "date": "2026-12-13",
+    "body": {
+      "_type": "localized",
+      "en": "CAHD applies child safeguarding standards to recruitment, volunteering, field activities, communications and data collection. These commitments guide how staff and partners engage with children and how concerns about abuse, neglect or exploitation are raised.",
+      "ar": "تطبّق المنظمة معايير صون الأطفال في التوظيف والتطوع والأنشطة الميدانية والتواصل وجمع البيانات. وتوجّه هذه الالتزامات تعامل الموظفين والشركاء مع الأطفال وسبل الإبلاغ عن الإساءة أو الإهمال أو الاستغلال."
+    },
+    "localImage": "/images/p6.webp"
+  },
+  {
+    "_type": "programmes",
+    "_id": "cahd-programmes-peacebuilding-and-community-development",
+    "title": {
+      "_type": "localized",
+      "en": "Peacebuilding & Community Development",
+      "ar": "بناء السلام والتنمية المجتمعية"
+    },
+    "slug": {
+      "_type": "slug",
+      "current": "peacebuilding-and-community-development"
+    },
+    "summary": {
+      "_type": "localized",
+      "en": "Creating space for neighbours to resolve differences and plan together.",
+      "ar": "إتاحة المجال لأفراد المجتمع لحل الخلافات والتخطيط معاً."
+    },
+    "category": "Peacebuilding",
+    "approved": true,
+    "order": 6,
+    "date": "2026-12-13",
+    "body": {
+      "_type": "localized",
+      "en": "Community dialogue, local conflict resolution and civic education are part of our peacebuilding approach. Women, young people and community leaders all have a role in setting shared priorities and strengthening relationships across communities.",
+      "ar": "يشمل نهجنا في بناء السلام الحوار المجتمعي وحل النزاعات محلياً والتثقيف المدني. وللنساء والشباب والقيادات المجتمعية دور في تحديد الأولويات المشتركة وتوطيد العلاقات بين المجتمعات."
+    },
+    "localImage": "/images/p7.webp"
+  },
+  {
+    "_type": "settings",
+    "_id": "cahd-settings-office",
+    "title": { "_type": "localized", "en": "Juba office", "ar": "مكتب جوبا" },
+    "slug": { "_type": "slug", "current": "office" },
+    "summary": {
+      "_type": "localized",
+      "en": "Juba, South Sudan",
+      "ar": "جوبا، جنوب السودان"
+    },
+    "category": "Office",
+    "approved": true,
+    "order": 0,
+    "date": "2026-12-13",
+    "email": "info@infocahd.org",
+    "phone": "+211914513900"
+  }
+]

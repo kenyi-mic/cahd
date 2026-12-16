@@ -1,0 +1,68 @@
+# Optional read-only client contract for a deployed Sanity GraphQL API.
+query PublishedTeam {
+  allTeam(
+    where: { approved: { eq: true } }
+    sort: [{ order: ASC }]
+    limit: 50
+  ) {
+    _id
+    title {
+      en
+      ar
+    }
+    honorific {
+      en
+      ar
+    }
+    position {
+      en
+      ar
+    }
+    slug {
+      current
+    }
+    summary {
+      en
+      ar
+    }
+    education {
+      qualification {
+        en
+        ar
+      }
+      institution {
+        en
+        ar
+      }
+      year
+    }
+    image {
+      asset {
+        url
+      }
+    }
+  }
+}
+query PublishedNews {
+  allNews(
+    where: { approved: { eq: true } }
+    sort: [{ date: DESC }]
+    limit: 12
+  ) {
+    _id
+    slug {
+      current
+    }
+    title {
+      en
+      ar
+    }
+    summary {
+      en
+      ar
+    }
+    category
+    tags
+    date
+  }
+}

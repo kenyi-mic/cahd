@@ -1,41 +1,129 @@
-.form { display: grid; gap: .65rem; max-width: 35rem; color: inherit; position: relative; text-align: start }
-.form label, .form legend { font-weight: 650; font-size: .94rem }
-.form input:not([type=checkbox]), .form textarea { padding: .7rem .85rem; border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: .55rem; background: transparent; color: inherit; font: inherit; min-width: 0 }
-
-/* NEW: disabled state */
-.form input:disabled, .form textarea:disabled { opacity: .55; cursor: not-allowed; background: color-mix(in srgb, currentColor 5%, transparent) }
-
-/* NEW: invalid state */
-.form input[aria-invalid="true"] { border-color: #c0392b; outline-color: #c0392b }
-
-.form input:focus-visible, .form textarea:focus-visible, .form button:focus-visible { outline: 2px solid #639838; outline-offset: 3px }
-
-.amounts { display: flex; gap: .55rem; flex-wrap: wrap; border: 0; padding: 0; margin: 0 0 .65rem }
-.amounts legend { margin: 0 0 .7rem }
-.amounts button { border: 1px solid color-mix(in srgb, currentColor 35%, transparent); font: inherit; color: inherit; font-weight: 700; border-radius: .55rem; padding: .58rem .95rem; background: transparent; cursor: pointer }
-.amounts button:focus-visible { outline: 2px solid #639838; outline-offset: 3px }
-.amounts .selected { background: #225f32; border-color: #225f32; color: white }
-
-.submit { background: #e8992b; color: #13252a; border: 0; border-radius: .55rem; padding: .8rem 1.15rem; font: inherit; font-weight: 750; justify-self: start; cursor: pointer }
-.submit:disabled { opacity: .58; cursor: not-allowed }
-
-.notice, .form small { font-size: .91rem; line-height: 1.5; margin: 0 }
-.notice a { text-decoration: underline; color: inherit }
-.notice a:visited { color: inherit }
-
-/* NEW: error + hint + status */
-.error { color: #c0392b; font-size: .9rem; margin: 0 }
-.hint { opacity: .75; font-size: .85rem }
-.status:empty { display: none }
-
-.form .consent { display: flex; align-items: center; gap: .55rem; font-weight: 400 }
-.form .trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(100%) }
-
-/* NEW: dark-theme overrides */
-:global([data-theme="dark"]) .amounts .selected { background: #639838; border-color: #639838 }
-:global([data-theme="dark"]) .submit { background: #f0ac4a }
-
-/* NEW: reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-  .form *, .form *::before, .form *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important }
+.form {
+  display: grid;
+  gap: 0.65rem;
+  max-width: 35rem;
+  color: inherit;
+  position: relative;
+  text-align: start;
+}
+.form label,
+.form legend {
+  font-weight: 650;
+  font-size: 0.94rem;
+}
+.form input:not([type="checkbox"]),
+.form textarea {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 0.55rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+}
+.form input:focus-visible,
+.form textarea:focus-visible,
+.form button:focus-visible {
+  outline: 2px solid #639838;
+  outline-offset: 3px;
+}
+.amounts {
+  display: flex;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  border: 0;
+  padding: 0;
+  margin: 0 0 0.65rem;
+}
+.amounts legend {
+  margin: 0 0 0.7rem;
+}
+.amounts button {
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  font: inherit;
+  color: inherit;
+  font-weight: 700;
+  border-radius: 0.55rem;
+  padding: 0.58rem 0.95rem;
+  background: transparent;
+  cursor: pointer;
+}
+.amounts .selected {
+  background: #225f32;
+  border-color: #225f32;
+  color: white;
+}
+.submit {
+  background: #e8992b;
+  color: #13252a;
+  border: 0;
+  border-radius: 0.55rem;
+  padding: 0.8rem 1.15rem;
+  font: inherit;
+  font-weight: 750;
+  justify-self: start;
+  cursor: pointer;
+}
+.submit:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+.notice,
+.form small {
+  font-size: 0.91rem;
+  line-height: 1.5;
+  margin: 0;
+}
+.notice a {
+  text-decoration: underline;
+}
+.form .consent {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 400;
+}
+.form .trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+}
+.form {
+  display: grid;
+  gap: 12px;
+  position: relative;
+  min-width: 0;
+}
+.form input:not([type="checkbox"]),
+.form textarea {
+  width: 100%;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentColor;
+  border-radius: 10px;
+  padding: 13px;
+}
+.form .trap {
+  position: absolute;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.error {
+  color: #c33427;
+}
+.hint {
+  font-size: 0.86rem;
+}
+.status {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.submit {
+  border-radius: 99px;
+  background: #ffbd50;
+  color: #16362b;
 }

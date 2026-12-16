@@ -1,124 +1,127 @@
-'use client'
-
-import { useEffect, useRef } from 'react'
-import 'leaflet/dist/leaflet.css'
-
-// ⬇️ REPLACE WITH EXACT COORDINATES FROM GOOGLE MAPS
-const LAT = 4.843864
-const LNG = 31.574426
-const ZOOM = 17
-
-type Props = {
-  lang?: 'en' | 'ar'
-  lat?: number
-  lng?: number
-  label?: string
-}
-
-export default function ContactMap({ lang = 'en', lat = LAT, lng = LNG, label }: Props) {
-  const mapRef = useRef<HTMLDivElement>(null)
-  const mapInstanceRef = useRef<unknown>(null)
-  const ar = lang === 'ar'
-
+"use client";
+import { useEffect, useRef, useState } from "react";
+import "leaflet/dist/leaflet.css";
+import { MapPin } from "lucide-react";
+export default function ContactMap({
+  lat,
+  lon,
+  ar,
+}: {
+  lat: number;
+  lon: number;
+  ar: boolean;
+}) {
+  const target = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
+  const coords = lat + "," + lon;
   useEffect(() => {
-    let cancelled = false
-
-    ;(async () => {
-      const L = await import('leaflet')
-      if (cancelled || !mapRef.current || mapInstanceRef.current) return
-
-      const pinSvg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 44" width="32" height="44">
-          <path fill="#c0392b" stroke="#7a1f14" stroke-width="1.5"
-            d="M16 0C7.2 0 0 7.2 0 16c0 12 16 28 16 28s16-16 16-28C32 7.2 24.8 0 16 0z"/>
-          <circle cx="16" cy="16" r="5" fill="#fff"/>
-        </svg>`
-
-      const icon = L.divIcon({
-        html: pinSvg,
-        className: 'cahd-pin',
-        iconSize: [32, 44],
-        iconAnchor: [16, 44],
-        popupAnchor: [0, -40],
+    let stopped = false,
+      map: import("leaflet").Map | undefined;
+    const host = target.current;
+    if (!host) return;
+    void import("leaflet")
+      .then((L) => {
+        if (stopped) return;
+        const point: [number, number] = [lat, lon];
+        map = L.map(host, { scrollWheelZoom: false }).setView(point, 17);
+        let loaded = false;
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          attribution:
+            '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+          maxZoom: 19,
+          referrerPolicy: "strict-origin-when-cross-origin",
+        })
+          .on("tileload", () => {
+            loaded = true;
+            if (!stopped) setFailed(false);
+          })
+          .on("tileerror", () => {
+            if (!loaded && !stopped) setFailed(true);
+          })
+          .addTo(map);
+        L.circle(point, {
+          radius: 8,
+          color: "#c0392b",
+          fillOpacity: 0.18,
+          weight: 1,
+        }).addTo(map);
+        const icon = L.divIcon({
+          className: "officePin",
+          html: "<span></span>",
+          iconSize: [32, 40],
+          iconAnchor: [16, 40],
+          popupAnchor: [0, -40],
+        });
+        L.marker(point, { icon, title: "CAHD" })
+          .addTo(map)
+          .bindPopup(
+            ar
+              ? "CAHD · نياكورون ويست إكستنشن، المربع 3، جوبا"
+              : "CAHD · Nyakuron West Extension, Block 3, Juba",
+          );
       })
-
-      const map = L.map(mapRef.current, {
-        center: [lat, lng],
-        zoom: ZOOM,
-        zoomControl: true,
-        scrollWheelZoom: false,
-      })
-      mapInstanceRef.current = map
-
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      }).addTo(map)
-
-      L.circle([lat, lng], {
-        radius: 8,
-        color: '#c0392b',
-        fillColor: '#c0392b',
-        fillOpacity: 0.18,
-        weight: 1,
-      }).addTo(map)
-
-      L.marker([lat, lng], { icon, title: label ?? 'CAHD' })
-        .addTo(map)
-        .bindPopup(
-          `<strong>CAHD</strong><br/>${
-            label ??
-            (ar
-              ? 'نياكورون ويست إكستنشن، مربع 3، جوبا'
-              : 'Nyakuron West Extension, Block 3, Juba')
-          }`
-        )
-
-      setTimeout(() => map.invalidateSize(), 200)
-    })()
-
+      .catch(() => {
+        if (!stopped) setFailed(true);
+      });
     return () => {
-      cancelled = true
-      const map = mapInstanceRef.current as { remove?: () => void } | null
-      map?.remove?.()
-      mapInstanceRef.current = null
-    }
-  }, [lat, lng, label, ar])
-
+      stopped = true;
+      map?.remove();
+    };
+  }, [ar, lat, lon]);
   return (
-    <div className="contact-map-split">
-      <div
-        ref={mapRef}
-        className="contact-map-canvas"
-        role="img"
-        aria-label={
-          ar
-            ? `خريطة موقع مكتب CAHD في جوبا عند الإحداثيات ${lat}, ${lng}`
-            : `Map of the CAHD office in Juba at coordinates ${lat}, ${lng}`
-        }
-      />
-      <div className="contact-map-actions">
-        <a
-          className="text-link"
-          href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {ar ? 'احصل على الاتجاهات' : 'Get directions'}
-        </a>
-        <a
-          className="text-link"
-          href={`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=${ZOOM}/${lat}/${lng}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          {ar ? 'عرض على OpenStreetMap' : 'View on OpenStreetMap'}
-        </a>
-        <span className="contact-coords">
-          {lat.toFixed(6)}, {lng.toFixed(6)}
-        </span>
+    <section className="office">
+      <h2>{ar ? "موقعنا" : "Find us"}</h2>
+      <div className="officeMap">
+        <div
+          ref={target}
+          inert={failed}
+          dir="ltr"
+          className="contact-map-canvas"
+          aria-label={ar ? "مكتب جوبا" : "CAHD Juba office"}
+        />
+        {failed && (
+          <div className="mapFallback">
+            <MapPin size={32} />
+            <strong>{ar ? "مكتب جوبا" : "CAHD Juba office"}</strong>
+            <p>
+              {ar
+                ? "نياكورون ويست إكستنشن، المربع 3، جوبا"
+                : "Nyakuron West Extension, Block 3, Juba"}
+            </p>
+            <small>
+              {ar
+                ? "تعذّر عرض الخريطة. افتح الرابط أدناه."
+                : "Map unavailable. Open the directions below."}
+            </small>
+          </div>
+        )}
       </div>
-    </div>
-  )
+      <p dir="ltr">
+        {lat}, {lon}
+      </p>
+      <div className="actions">
+        <a
+          className="text-link"
+          href={"https://www.google.com/maps/dir/?api=1&destination=" + coords}
+        >
+          {ar ? "الاتجاهات" : "Get directions"} ↗
+        </a>
+        <a
+          className="text-link"
+          href={
+            "https://www.openstreetmap.org/?mlat=" +
+            lat +
+            "&mlon=" +
+            lon +
+            "#map=17/" +
+            lat +
+            "/" +
+            lon
+          }
+        >
+          {ar ? "عرض على خريطة الشارع المفتوحة" : "View on OpenStreetMap"} ↗
+        </a>
+      </div>
+    </section>
+  );
 }

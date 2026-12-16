@@ -1,5 +1,0 @@
-node_modules
-.sanity
-dist
-.env*
-!.env.example
