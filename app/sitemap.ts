@@ -9,11 +9,7 @@ export default async function sitemap() {
         if (!more.length) break;
         list = list.concat(more);
       }
-      return list.flatMap((item) =>
-        (["en", "ar"] as const).map((lang) => ({
-          url: origin + href(lang, item),
-        })),
-      );
+      return list.map((item) => ({ url: origin + href("en", item) }));
     }),
   );
   return pages.flat();

@@ -8,31 +8,25 @@ query PublishedTeam {
     _id
     title {
       en
-      ar
     }
     honorific {
       en
-      ar
     }
     position {
       en
-      ar
     }
     slug {
       current
     }
     summary {
       en
-      ar
     }
     education {
       qualification {
         en
-        ar
       }
       institution {
         en
-        ar
       }
       year
     }
@@ -55,11 +49,9 @@ query PublishedNews {
     }
     title {
       en
-      ar
     }
     summary {
       en
-      ar
     }
     category
     tags

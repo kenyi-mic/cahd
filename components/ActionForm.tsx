@@ -1,31 +1,99 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
+
 import { useSearchParams } from "next/navigation";
 import styles from "./ActionForm.module.css";
 
-type Kind = "partnership" | "donate" | "contact" | "complaint" | "newsletter";
-export type ActionFormProps = { kind: Kind; lang?: "en" | "ar" };
+// ============================================================
+// TYPES
+// ============================================================
+
+type Kind =
+  | "partnership"
+  | "donate"
+  | "contact"
+  | "complaint"
+  | "newsletter";
+
+export type ActionFormProps = {
+  kind: Kind;
+  lang?: "en" | "ar";
+};
+
+type PaymentVerification = {
+  session: string;
+  paid: boolean;
+};
+
+// ============================================================
+// CONSTANTS
+// ============================================================
 
 const PRESETS = [10, 25, 50, 100] as const;
 
-export default function ActionForm({ kind, lang = "en" }: ActionFormProps) {
-  const ar = lang === "ar";
-  const t = (en: string, arabic: string) => (ar ? arabic : en);
+const REQUEST_TIMEOUT = 30000;
+const AVAILABILITY_TIMEOUT = 8000;
+const VERIFICATION_TIMEOUT = 12000;
+
+// ============================================================
+// ACTION FORM
+// ============================================================
+
+export default function ActionForm({
+  kind,
+  lang = "en",
+}: ActionFormProps) {
+  // ==========================================================
+  // STATE MANAGEMENT
+  // ==========================================================
 
   const [available, setAvailable] = useState<boolean>(true);
   const [submission, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
   const [amount, setAmount] = useState("25");
-  const [fieldError, setFieldError] = useState<string>("");
+  const [fieldError, setFieldError] = useState("");
+  const [reference, setReference] = useState("");
+  const [retry, refresh] = useState(0);
+
+  const [verification, verify] =
+    useState<PaymentVerification>();
+
+  // ==========================================================
+  // REFERENCES
+  // ==========================================================
+
   const id = useId();
-  const last = useRef({ payload: "", id: "" });
-  const endpoint = kind === "donate" ? "/api/donate" : "/api/submit";
+
+  const last = useRef({
+    payload: "",
+    id: "",
+  });
+
+  // ==========================================================
+  // API CONFIGURATION
+  // ==========================================================
+
+  const endpoint =
+    kind === "donate"
+      ? "/api/donate"
+      : "/api/submit";
 
   const params = useSearchParams();
-  const checkout = params.get("checkout"),
-    session = params.get("session_id");
-  const [verification, verify] = useState<{ session: string; paid: boolean }>();
+
+  const checkout = params.get("checkout");
+  const session = params.get("session_id");
+
+  // ==========================================================
+  // PAYMENT STATUS
+  // ==========================================================
+
   const status =
     submission ||
     (kind !== "donate"
@@ -39,139 +107,274 @@ export default function ActionForm({ kind, lang = "en" }: ActionFormProps) {
               : "unverified"
             : "checking"
           : "");
-  const [reference, setReference] = useState("");
-  const [retry, refresh] = useState(0);
+
+  // ==========================================================
+  // CHECK SERVICE AVAILABILITY
+  // ==========================================================
+
   useEffect(() => {
-    const controller = new AbortController();
-    const signal = AbortSignal.any([
-      controller.signal,
-      AbortSignal.timeout(8000),
-    ]);
-    fetch(endpoint + "?kind=" + kind, { signal, cache: "no-store" })
-      .then((r) => r.json())
-      .then((data) => {
-        if (!signal.aborted) setAvailable(data.available !== false);
-      })
-      .catch(() => {});
-    return () => controller.abort();
+    let active = true;
+
+    async function checkAvailability() {
+      try {
+        const response = await fetch(
+          `${endpoint}?kind=${kind}`,
+          {
+            method: "GET",
+            cache: "no-store",
+            signal: AbortSignal.timeout(
+              AVAILABILITY_TIMEOUT,
+            ),
+          },
+        );
+
+        if (!response.ok) {
+          if (active) {
+            setAvailable(false);
+          }
+
+          return;
+        }
+
+        const data = await response.json();
+
+        if (active) {
+          setAvailable(data?.available === true);
+        }
+      } catch {
+        if (active) {
+          setAvailable(false);
+        }
+      }
+    }
+
+    void checkAvailability();
+
+    // Prevent state updates after component unmounts.
+    return () => {
+      active = false;
+    };
   }, [kind, endpoint, retry]);
+
+  // ==========================================================
+  // VERIFY STRIPE PAYMENT
+  // ==========================================================
+
   useEffect(() => {
-    if (kind !== "donate") return;
+    if (
+      kind !== "donate" ||
+      checkout !== "returned" ||
+      !session
+    ) {
+      return;
+    }
 
-    if (checkout !== "returned" || !session) return;
-    const controller = new AbortController();
+    let active = true;
 
-    fetch(endpoint + "?session_id=" + encodeURIComponent(session), {
-      cache: "no-store",
-      signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12000)]),
-    })
-      .then((r) => r.json())
-      .then((d) => {
-        if (!controller.signal.aborted)
-          verify({ session, paid: d.paid === true });
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) verify({ session, paid: false });
-      });
-    return () => controller.abort();
+    const sessionId = session;
+
+    async function verifyPayment() {
+      try {
+        const response = await fetch(
+          `${endpoint}?session_id=${encodeURIComponent(
+            sessionId,
+          )}`,
+          {
+            method: "GET",
+            cache: "no-store",
+            signal: AbortSignal.timeout(
+              VERIFICATION_TIMEOUT,
+            ),
+          },
+        );
+
+        if (!response.ok) {
+          if (active) {
+            verify({
+              session: sessionId,
+              paid: false,
+            });
+          }
+
+          return;
+        }
+
+        const data = await response.json();
+
+        if (active) {
+          verify({
+            session: sessionId,
+            paid: data?.paid === true,
+          });
+        }
+      } catch {
+        if (active) {
+          verify({
+            session: sessionId,
+            paid: false,
+          });
+        }
+      }
+    }
+
+    void verifyPayment();
+
+    return () => {
+      active = false;
+    };
   }, [checkout, session, kind, endpoint]);
 
-  const amountIsPreset = PRESETS.some((n) => String(n) === amount);
+  // ==========================================================
+  // DONATION PRESETS
+  // ==========================================================
+
+  const amountIsPreset = PRESETS.some(
+    (value) => String(value) === amount,
+  );
+
+  // ==========================================================
+  // BUTTON LABELS
+  // ==========================================================
 
   const labels: Record<Kind, string> = {
-    donate: t("Continue to Stripe", "المتابعة إلى Stripe"),
-    partnership: t("Send enquiry", "إرسال طلب"),
-    contact: t("Send message", "إرسال الرسالة"),
-    complaint: t("Submit feedback", "إرسال الملاحظات"),
-    newsletter: t("Subscribe", "اشترك"),
+    donate: "Continue to Stripe",
+    partnership: "Send enquiry",
+    contact: "Send message",
+    complaint: "Submit feedback",
+    newsletter: "Subscribe",
   };
+
+  // ==========================================================
+  // RESPONSE MESSAGES
+  // ==========================================================
 
   const messages: Record<string, string> = {
-    checking: t("Verifying payment…", "جار التحقق…"),
-    paid: t(
-      "Thank you. Stripe confirmed your donation.",
-      "شكراً لك. أكّدت Stripe استلام تبرعك.",
-    ),
-    unverified: t(
+    checking: "Verifying payment…",
+
+    paid: "Thank you. Stripe confirmed your donation.",
+
+    unverified:
       "We could not confirm payment. Check your Stripe receipt before trying again.",
-      "تعذّر تأكيد الدفع. تحقّق من إيصال Stripe قبل المحاولة مجدداً.",
-    ),
-    canceled: t(
+
+    canceled:
       "Checkout was canceled. You can choose another amount below.",
-      "تم إلغاء الدفع. يمكنك اختيار مبلغ آخر أدناه.",
-    ),
+
     sent:
       kind === "newsletter"
-        ? t(
-            "Check your inbox for a confirmation link.",
-            "تحقّق من صندوق بريدك للحصول على رابط التأكيد.",
-          )
-        : t(
-            "Thank you. Your message was submitted.",
-            "شكراً لك. تم إرسال رسالتك.",
-          ),
-    limited: t(
+        ? "Check your inbox for a confirmation link."
+        : "Thank you. Your message was submitted.",
+
+    limited:
       "There have been several attempts. Please try again in ten minutes.",
-      "تعددت المحاولات. يرجى المحاولة بعد عشر دقائق.",
-    ),
-    invalid: t(
+
+    invalid:
       "Please check the fields and try again.",
-      "يرجى التحقق من الحقول والمحاولة مجدداً.",
-    ),
-    unavailable: t(
+
+    unavailable:
       "The service is temporarily unavailable. Please try again later.",
-      "الخدمة غير متاحة حالياً. يرجى المحاولة لاحقاً.",
-    ),
   };
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  // ==========================================================
+  // FORM SUBMISSION
+  // ==========================================================
+
+  async function submit(
+    event: FormEvent<HTMLFormElement>,
+  ) {
     event.preventDefault();
-    if (!available || busy) return;
+
+    // Prevent duplicate or unavailable submissions.
+    if (
+      !available ||
+      busy ||
+      status === "checking" ||
+      status === "paid"
+    ) {
+      return;
+    }
+
+    // ========================================================
+    // VALIDATE DONATION AMOUNT
+    // ========================================================
 
     if (kind === "donate") {
-      const num = Number(amount);
+      const numericAmount = Number(amount);
+
       if (
         !/^\d{1,5}(\.\d{1,2})?$/.test(amount) ||
-        !Number.isFinite(num) ||
-        num < 1 ||
-        num > 10000
+        !Number.isFinite(numericAmount) ||
+        numericAmount < 1 ||
+        numericAmount > 10000
       ) {
         setFieldError(
-          t(
-            "Please enter an amount between $1 and $10,000.",
-            "يرجى إدخال مبلغ بين 1 و10,000 دولار.",
-          ),
+          "Please enter an amount between $1 and $10,000.",
         );
+
         return;
       }
     }
+
     setFieldError("");
+    setReference("");
+
+    // ========================================================
+    // COLLECT FORM DATA
+    // ========================================================
 
     const form = event.currentTarget;
+
     const fields = new FormData(form);
+
     const data = {
       ...Object.fromEntries(fields.entries()),
       kind,
       lang,
-      ...(kind === "donate" ? { amount } : {}),
+
+      ...(kind === "donate"
+        ? { amount }
+        : {}),
+
       consent: fields.has("consent"),
     };
 
     const payload = JSON.stringify(data);
+
+    // Reuse request IDs when retrying the same submission.
     if (last.current.payload !== payload) {
-      last.current = { payload, id: crypto.randomUUID() };
+      last.current = {
+        payload,
+        id: crypto.randomUUID(),
+      };
     }
 
     setBusy(true);
     setStatus("");
+
     try {
+      // ======================================================
+      // SEND REQUEST
+      // ======================================================
+
       const response = await fetch(endpoint, {
         method: "POST",
-        signal: AbortSignal.timeout(30000),
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, requestId: last.current.id }),
+
+        signal: AbortSignal.timeout(REQUEST_TIMEOUT),
+
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify({
+          ...data,
+          requestId: last.current.id,
+        }),
       });
+
       const result = await response.json();
+
+      // ======================================================
+      // HANDLE API ERRORS
+      // ======================================================
 
       if (!response.ok) {
         setStatus(
@@ -179,23 +382,44 @@ export default function ActionForm({ kind, lang = "en" }: ActionFormProps) {
             ? result.error
             : "unavailable",
         );
+
         return;
       }
+
+      // ======================================================
+      // STRIPE CHECKOUT REDIRECTION
+      // ======================================================
 
       if (kind === "donate") {
         if (
           typeof result.url !== "string" ||
-          new URL(result.url).origin !== "https://checkout.stripe.com"
+          new URL(result.url).origin !==
+            "https://checkout.stripe.com"
         ) {
-          throw new Error("Unexpected checkout URL");
+          throw new Error(
+            "Unexpected Stripe checkout URL.",
+          );
         }
+
         window.location.assign(result.url);
-      } else {
-        setReference(result.reference || "");
-        form.reset();
-        last.current = { payload: "", id: "" };
-        setStatus("sent");
+
+        return;
       }
+
+      // ======================================================
+      // SUCCESSFUL FORM SUBMISSION
+      // ======================================================
+
+      setReference(result.reference || "");
+
+      form.reset();
+
+      last.current = {
+        payload: "",
+        id: "",
+      };
+
+      setStatus("sent");
     } catch {
       setStatus("unavailable");
     } finally {
@@ -203,145 +427,194 @@ export default function ActionForm({ kind, lang = "en" }: ActionFormProps) {
     }
   }
 
+  // ==========================================================
+  // SERVICE UNAVAILABLE MESSAGES
+  // ==========================================================
+
   const offline =
     kind === "donate"
-      ? t(
-          "Card donations are currently unavailable.",
-          "التبرع بالبطاقة غير متاح حالياً.",
-        )
+      ? "Card donations are currently unavailable."
       : kind === "complaint"
-        ? t(
-            "The online feedback form is currently unavailable.",
-            "نموذج الملاحظات غير متاح حالياً.",
-          )
+        ? "The online feedback form is currently unavailable."
         : kind === "newsletter"
-          ? t(
-              "Newsletter registration is currently unavailable.",
-              "التسجيل في النشرة غير متاح حالياً.",
-            )
-          : t(
-              "The online contact form is currently unavailable.",
-              "نموذج التواصل غير متاح حالياً.",
-            );
+          ? "Newsletter registration is currently unavailable."
+          : kind === "partnership"
+            ? "Partnership enquiries are currently unavailable."
+            : "The online contact form is currently unavailable.";
+
+  // ==========================================================
+  // RENDER FORM
+  // ==========================================================
 
   return (
     <form
       onSubmit={submit}
       className={styles.form}
-      lang={lang}
-      dir={ar ? "rtl" : "ltr"}
       aria-busy={busy}
       method="post"
       action={endpoint}
     >
+      {/* ================================================== */}
+      {/* DONATION FORM                                      */}
+      {/* ================================================== */}
+
       {kind === "donate" ? (
         <>
-          <fieldset className={styles.amounts}>
+          <fieldset
+            className={styles.amounts}
+            disabled={busy || !available}
+          >
             <legend>
-              {t("Choose a one-time donation", "اختر تبرعاً لمرة واحدة")}
+              Choose a one-time donation
             </legend>
-            {PRESETS.map((n) => (
+
+            {PRESETS.map((value) => (
               <button
                 type="button"
-                key={n}
-                aria-pressed={amount === String(n)}
-                className={amount === String(n) ? styles.selected : ""}
+                key={value}
+                aria-pressed={
+                  amount === String(value)
+                }
+                className={
+                  amount === String(value)
+                    ? styles.selected
+                    : ""
+                }
                 onClick={() => {
-                  setAmount(String(n));
+                  setAmount(String(value));
                   setFieldError("");
                 }}
               >
-                ${n}
+                ${value}
               </button>
             ))}
           </fieldset>
 
-          <label htmlFor={id + "-amount"}>
-            {t("Amount in US dollars", "المبلغ بالدولار الأمريكي")}
+          {/* Custom donation amount */}
+
+          <label htmlFor={`${id}-amount`}>
+            Amount in US dollars
           </label>
+
           <input
             name="amount"
-            id={id + "-amount"}
+            id={`${id}-amount`}
             required
             type="number"
             min="1"
             max="10000"
-            step=".01"
+            step="0.01"
             inputMode="decimal"
             value={amount}
+            disabled={busy || !available}
             aria-invalid={!!fieldError}
-            aria-describedby={fieldError ? id + "-amount-error" : undefined}
-            onChange={(e) => {
-              setAmount(e.target.value);
-              if (fieldError) setFieldError("");
+            aria-describedby={
+              fieldError
+                ? `${id}-amount-error`
+                : undefined
+            }
+            onChange={(event) => {
+              setAmount(event.target.value);
+
+              if (fieldError) {
+                setFieldError("");
+              }
             }}
           />
+
+          {/* Donation validation error */}
+
           {fieldError && (
-            <p id={id + "-amount-error"} className={styles.error} role="alert">
+            <p
+              id={`${id}-amount-error`}
+              className={styles.error}
+              role="alert"
+            >
               {fieldError}
             </p>
           )}
+
           <small>
-            {t(
-              "Enter your card details on Stripe’s secure checkout page.",
-              "أدخل بيانات بطاقتك في صفحة الدفع الآمنة الخاصة بـ Stripe.",
-            )}
+            Enter your card details on Stripe’s secure
+            checkout page.
           </small>
-          {amountIsPreset === false && Number(amount) > 0 && (
+
+          {!amountIsPreset && Number(amount) > 0 && (
             <small className={styles.hint}>
-              {t("Custom amount selected.", "تم اختيار مبلغ مخصص.")}
+              Custom amount selected.
             </small>
           )}
         </>
       ) : (
         <>
+          {/* ============================================== */}
+          {/* CONTACT, PARTNERSHIP AND COMPLAINT FORMS      */}
+          {/* ============================================== */}
+
           {kind !== "newsletter" && (
             <>
-              <label htmlFor={id + "-name"}>
+              <label htmlFor={`${id}-name`}>
                 {kind === "complaint"
-                  ? t("Name (optional)", "الاسم (اختياري)")
-                  : t("Name", "الاسم")}
+                  ? "Name (optional)"
+                  : "Name"}
               </label>
+
               <input
+                type="text"
                 name="name"
-                id={id + "-name"}
+                id={`${id}-name`}
                 maxLength={100}
                 required={kind !== "complaint"}
                 autoComplete="name"
-                disabled={available === false}
+                disabled={!available || busy}
               />
             </>
           )}
 
-          <label htmlFor={id + "-email"}>
+          {/* ============================================== */}
+          {/* EMAIL ADDRESS                                 */}
+          {/* ============================================== */}
+
+          <label htmlFor={`${id}-email`}>
             {kind === "complaint"
-              ? t("Email for a reply (optional)", "البريد للرد (اختياري)")
-              : t("Email address", "البريد الإلكتروني")}
+              ? "Email for a reply (optional)"
+              : "Email address"}
           </label>
+
           <input
             type="email"
-            dir="ltr"
             name="email"
-            id={id + "-email"}
+            id={`${id}-email`}
             maxLength={254}
             required={kind !== "complaint"}
             autoComplete="email"
-            disabled={available === false}
+            disabled={!available || busy}
           />
+
+          {/* ============================================== */}
+          {/* MESSAGE FIELD                                 */}
+          {/* ============================================== */}
 
           {kind !== "newsletter" && (
             <>
-              <label htmlFor={id + "-message"}>{t("Message", "الرسالة")}</label>
+              <label htmlFor={`${id}-message`}>
+                Message
+              </label>
+
               <textarea
                 required
                 name="message"
                 rows={4}
                 maxLength={4000}
-                id={id + "-message"}
-                disabled={available === false}
+                id={`${id}-message`}
+                disabled={!available || busy}
               />
             </>
           )}
+
+          {/* ============================================== */}
+          {/* NEWSLETTER CONSENT                            */}
+          {/* ============================================== */}
 
           {kind === "newsletter" && (
             <label className={styles.consent}>
@@ -349,40 +622,84 @@ export default function ActionForm({ kind, lang = "en" }: ActionFormProps) {
                 type="checkbox"
                 required
                 name="consent"
-                disabled={available === false}
+                disabled={!available || busy}
               />
-              {t(
-                "Email me CAHD’s newsletter.",
-                "أرغب في تلقي نشرة CAHD بالبريد الإلكتروني.",
-              )}
+
+              Email me CAHD’s newsletter.
             </label>
           )}
         </>
       )}
 
-      <input type="hidden" name="kind" value={kind} />
-      <input type="hidden" name="lang" value={lang} />
-      <label className={styles.trap} aria-hidden="true">
+      {/* ================================================== */}
+      {/* HIDDEN FORM FIELDS                                 */}
+      {/* ================================================== */}
+
+      <input
+        type="hidden"
+        name="kind"
+        value={kind}
+      />
+
+      <input
+        type="hidden"
+        name="lang"
+        value={lang}
+      />
+
+      {/* ================================================== */}
+      {/* ANTI-SPAM HONEYPOT                                 */}
+      {/* ================================================== */}
+
+      <label
+        className={styles.trap}
+        aria-hidden="true"
+      >
         Website
-        <input name="website" tabIndex={-1} autoComplete="off" />
+
+        <input
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </label>
+
+      {/* ================================================== */}
+      {/* SUBMIT BUTTON                                      */}
+      {/* ================================================== */}
 
       <button
         className={styles.submit}
         type="submit"
         disabled={
-          !available || busy || status === "checking" || status === "paid"
+          !available ||
+          busy ||
+          status === "checking" ||
+          status === "paid"
         }
       >
-        {busy ? t("Sending…", "جارٍ الإرسال…") : labels[kind]}
+        {busy
+          ? kind === "donate"
+            ? "Connecting to Stripe…"
+            : "Sending…"
+          : labels[kind]}
       </button>
 
-      {available === false && (
-        <p className={styles.notice}>
+      {/* ================================================== */}
+      {/* SERVICE UNAVAILABLE                               */}
+      {/* ================================================== */}
+
+      {!available && (
+        <p className={styles.notice} role="alert">
           {offline}{" "}
-          <button type="button" onClick={() => refresh((n) => n + 1)}>
-            {t("Retry", "إعادة المحاولة")}
+
+          <button
+            type="button"
+            onClick={() => refresh((value) => value + 1)}
+          >
+            Retry
           </button>{" "}
+
           {kind !== "newsletter" && (
             <a
               href={
@@ -392,18 +709,30 @@ export default function ActionForm({ kind, lang = "en" }: ActionFormProps) {
               }
             >
               {kind === "complaint"
-                ? t(
-                    "Call the CAHD office for reporting options.",
-                    "اتصل بمكتب المنظمة لمعرفة طرق الإبلاغ.",
-                  )
-                : t("Email CAHD", "راسل المنظمة")}
+                ? "Call the CAHD office for reporting options."
+                : "Email CAHD"}
             </a>
           )}
         </p>
       )}
 
-      <div role="status" aria-live="polite" className={styles.status}>
-        {messages[status]} {status === "sent" && reference}
+      {/* ================================================== */}
+      {/* FORM RESPONSE STATUS                              */}
+      {/* ================================================== */}
+
+      <div
+        role="status"
+        aria-live="polite"
+        className={styles.status}
+      >
+        {messages[status]}
+
+        {status === "sent" && reference && (
+          <>
+            {" "}
+            <strong>Reference: {reference}</strong>
+          </>
+        )}
       </div>
     </form>
   );

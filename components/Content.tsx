@@ -121,8 +121,7 @@ export function Programmes({
             <div className="card-caption">
               <h3>{x.name}</h3>
               <span>
-                {lang === "ar" ? "استكشف البرنامج" : "Explore programme"}{" "}
-                <ArrowUpRight size={15} />
+                {"Explore programme"} <ArrowUpRight size={15} />
               </span>
             </div>
           </Link>
@@ -140,28 +139,24 @@ export function Banner({
   lang: Lang;
   programme?: boolean;
 }) {
-  const ar = lang === "ar";
   return (
     <section className="inside-hero">
       <Photo item={item} hero />
       <div className="hero-shade" />
       <div className="section">
-        <Link className="crumb" href={"/" + lang}>
-          {ar ? "الرئيسية" : "Home"}
-        </Link>{" "}
-        /{" "}
-        {programme ? (
-          <Link href={"/" + lang + "/programmes"}>
-            {ar ? "برامجنا" : "Our programmes"}
-          </Link>
-        ) : (
-          "CAHD"
+        {programme && (
+          <>
+            <Link className="crumb" href={"/" + lang}>
+              Home
+            </Link>{" "}
+            / <Link href={"/" + lang + "/programmes"}>Our programmes</Link>
+          </>
         )}
         <h1>{item.name}</h1>
         <p>{item.intro}</p>
         {item.slug === "about" && (
           <Link className="primary" href={"/" + lang + "/team"}>
-            {ar ? "فريقنا" : "Our team"} ↗
+            {"Our team"} ↗
           </Link>
         )}
       </div>
@@ -197,9 +192,8 @@ export function Documents({ items, lang }: { items: Entry[]; lang: Lang }) {
     </>
   );
 }
-export function Panels({ item, lang }: { item: Entry; lang: Lang }) {
-  const ar = lang === "ar",
-    all = item.panels || [],
+export function Panels({ item }: { item: Entry }) {
+  const all = item.panels || [],
     by = (style: string) => all.filter((x) => (x.style || "text") === style);
   return (
     <>
@@ -216,9 +210,7 @@ export function Panels({ item, lang }: { item: Entry; lang: Lang }) {
       {by("value").length > 0 && (
         <section className="values-section">
           <div className="values-inner">
-            <h2 className="section-title">
-              {ar ? "قيمنا الأساسية" : "Our core values"}
-            </h2>
+            <h2 className="section-title">{"Our core values"}</h2>
             <div className="values-grid">
               {by("value").map((p, i) => {
                 const Icon = icons[p._key || ""] || Heart;
@@ -239,9 +231,7 @@ export function Panels({ item, lang }: { item: Entry; lang: Lang }) {
       {by("objective").length > 0 && (
         <section className="objectives-section">
           <div className="objectives-inner">
-            <h2 className="section-title">
-              {ar ? "أهدافنا الاستراتيجية" : "Our strategic objectives"}
-            </h2>
+            <h2 className="section-title">{"Our strategic objectives"}</h2>
             <div className="objectives-grid">
               {by("objective").map((p, i) => (
                 <article key={i} className="objective-card">
@@ -257,7 +247,7 @@ export function Panels({ item, lang }: { item: Entry; lang: Lang }) {
       )}
       {by("partner").length > 0 && (
         <section className="extras">
-          <h2>{ar ? "شركاؤنا في التنمية" : "Our development partners"}</h2>
+          <h2>{"Our development partners"}</h2>
           <div className="partners-row">
             {by("partner").map((p, i) => (
               <div key={i} className="partner-card">
@@ -279,12 +269,8 @@ export function Panels({ item, lang }: { item: Entry; lang: Lang }) {
         <section className="extras">
           <h2>
             {item.slug === "careers"
-              ? ar
-                ? "الفرص في المنظمة"
-                : "Opportunities at CAHD"
-              : ar
-                ? "فرص الشراكة"
-                : "Partnership opportunities"}
+              ? "Opportunities at CAHD"
+              : "Partnership opportunities"}
           </h2>
           <div className="opportunity-grid">
             {by("opportunity").map((p, i) => (

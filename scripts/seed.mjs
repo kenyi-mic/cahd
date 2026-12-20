@@ -23,7 +23,13 @@ for (const doc of seed)
   if (
     !existing.some((e) => e._type === doc._type && e.slug === doc.slug.current)
   ) {
-    tx.createIfNotExists(doc);
+    // Keep the original bilingual baseline for historical restores only.
+    const english = JSON.parse(
+      JSON.stringify(doc, (key, value) =>
+        key === "ar" || key === "articlear" ? undefined : value,
+      ),
+    );
+    tx.createIfNotExists(english);
     count++;
   }
 if (count) await tx.commit();

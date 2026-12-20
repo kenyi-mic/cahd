@@ -1,4 +1,7 @@
-import { saveComplaint } from "@/lib/private";
+import {
+  saveComplaint,
+  isDatabaseConfigured,
+} from "@/lib/private";
 import {
   nativeForm,
   deploymentOrigin,
@@ -26,7 +29,7 @@ function ready(kind: string | null) {
       !!process.env.CAHD_CONTACT_INBOX) ||
     (kind === "complaint" &&
       !!process.env.CAHD_SAFEGUARDING_INBOX &&
-      !!process.env.DATABASE_URL &&
+      !!isDatabaseConfigured() &&
       !!process.env.COMPLAINT_PUBLIC_KEY)
   );
 }

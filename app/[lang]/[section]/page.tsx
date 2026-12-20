@@ -28,15 +28,14 @@ export async function generateMetadata({ params }: Props) {
     lang = locale(l);
   if (s === "search")
     return {
-      title: lang === "ar" ? "البحث" : "Search",
+      title: "Search",
       robots: { index: false },
     };
   return meta(await single(lang, "landing", s), lang, "/" + s);
 }
 export default async function Listing({ params, searchParams }: Props) {
   const { lang: l, section: s } = await params,
-    lang = locale(l),
-    ar = lang === "ar";
+    lang = locale(l);
   const search = s === "search";
   if (s === "home" || !s.match(/^[a-z0-9][a-z0-9-]*$/)) notFound();
   const custom = ![...collections, "contact", "donate", "search"].includes(s);
@@ -82,7 +81,7 @@ export default async function Listing({ params, searchParams }: Props) {
                 <span className="rule" />
                 CAHD
               </div>
-              <h1>{ar ? "البحث في الموقع" : "Search the website"}</h1>
+              <h1>{"Search the website"}</h1>
             </>
           )}
           {(search || s === "news") && (
@@ -91,17 +90,13 @@ export default async function Listing({ params, searchParams }: Props) {
                 type="search"
                 name="q"
                 maxLength={80}
-                aria-label={ar ? "البحث" : "Search"}
+                aria-label={"Search"}
                 defaultValue={q}
                 placeholder={
-                  ar
-                    ? "ابحث هنا…"
-                    : search
-                      ? "Search CAHD…"
-                      : "Search stories, topics and tags…"
+                  search ? "Search CAHD…" : "Search stories, topics and tags…"
                 }
               />
-              <button className="btn">{ar ? "البحث" : "Search"}</button>
+              <button className="btn">{"Search"}</button>
             </form>
           )}
 
@@ -123,24 +118,21 @@ export default async function Listing({ params, searchParams }: Props) {
           ) : (
             s !== "contact" && <Cards items={shown} lang={lang} />
           )}
-          {!custom && !list.length && !kind && !head?.panels?.length && (
-            <p>
-              {ar
-                ? "لا توجد نتائج حالياً."
-                : q
-                  ? "No matching pages."
-                  : "No entries published yet."}
-            </p>
-          )}
+          {!custom &&
+            !list.length &&
+            !kind &&
+            (s === "news" || !head?.panels?.length) && (
+              <p>{q ? "No matching pages." : "No entries published yet."}</p>
+            )}
           <div className="actions">
             {page > 1 && (
               <Link href={pager(page - 1)} className="more">
-                {ar ? "السابق" : "Previous"}
+                {"Previous"}
               </Link>
             )}
             {list.length > size && (
               <Link href={pager(page + 1)} className="more">
-                {ar ? "التالي" : "Next"}
+                {"Next"}
               </Link>
             )}
           </div>
@@ -152,7 +144,7 @@ export default async function Listing({ params, searchParams }: Props) {
                   {[c.phone, c.phoneAlt].map(
                     (num) =>
                       num && (
-                        <a key={num} dir="ltr" href={"tel:" + num}>
+                        <a key={num} href={"tel:" + num}>
                           {num.replace(
                             /^(\+211)(\d{3})(\d{3})(\d{3})$/,
                             "$1 $2 $3 $4",
@@ -165,30 +157,25 @@ export default async function Listing({ params, searchParams }: Props) {
               ))}
             </div>
           )}
-          {head && s !== "contact" && <Panels item={head} lang={lang} />}
+          {head && s !== "contact" && <Panels item={head} />}
           {kind && (
             <div className={s === "contact" ? "contact-split" : "formArea"}>
               <section>
                 <h2>
-                  {ar
-                    ? {
-                        donate: "تبرع",
-                        complaint: "إرسال ملاحظات",
-                        contact: "أرسل لنا رسالة",
-                        partnership: "طلب شراكة",
-                      }[kind]
-                    : {
-                        donate: "Make a donation",
-                        complaint: "Confidential feedback",
-                        contact: "Send us a message",
-                        partnership: "Partnership enquiry",
-                      }[kind]}
+                  {
+                    {
+                      donate: "Make a donation",
+                      complaint: "Confidential feedback",
+                      contact: "Send us a message",
+                      partnership: "Partnership enquiry",
+                    }[kind]
+                  }
                 </h2>
                 {kind === "partnership" && (
                   <p>
-                    {ar
-                      ? "هل تودّ العمل معنا؟ شاركنا بعض التفاصيل وسيتواصل معك فريق الشراكات."
-                      : "Interested in working with CAHD? Share a few details and our partnerships team will get in touch."}
+                    {
+                      "Interested in working with CAHD? Share a few details and our partnerships team will get in touch."
+                    }
                   </p>
                 )}
                 <Suspense fallback={<p>…</p>}>
@@ -196,15 +183,11 @@ export default async function Listing({ params, searchParams }: Props) {
                 </Suspense>
               </section>
               {s === "contact" && office && (
-                <ContactMap
-                  lat={office.latitude!}
-                  lon={office.longitude!}
-                  ar={ar}
-                />
+                <ContactMap lat={office.latitude!} lon={office.longitude!} />
               )}
             </div>
           )}
-          {head && s === "contact" && <Panels item={head} lang={lang} />}
+          {head && s === "contact" && <Panels item={head} />}
         </div>
       </div>
     </>

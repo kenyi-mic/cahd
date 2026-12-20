@@ -791,27 +791,15 @@ export type AllSanitySchemaTypes =
 
 // Source: lib/query.ts
 // Variable: PUBLIC_CONTENT_QUERY
-// Query: *[  _type in $types && approved == true && defined(slug.current) &&  ($slug == "" || slug.current == $slug) &&  ($term == "" || [title[$lang],summary[$lang],body[$lang],position[$lang],emphasis[$lang],pt::text(select($lang=="ar"=>articlear,articleen))] match $term || tags[] match $term || panels[].title[$lang] match $term || panels[].body[$lang] match $term)] | order(featured desc,order asc,date desc,_id asc)[$start...$end]{ "id":_id,"section":_type,"slug":slug.current,"name":title[$lang],"intro":summary[$lang], "alt":imageAlt[$lang],"photo":coalesce(image.asset->url,localImage), "role":position[$lang],"prefix":honorific[$lang],category,date,tags,featured, "author":coalesce(select(author->approved==true=>author->title[$lang]),byline), "authorSlug":select(author->approved==true=>author->slug.current), phoneAlt,latitude,longitude,"eyebrow":eyebrow[$lang],"emphasis":emphasis[$lang],target,value,"unit":unit[$lang],phone,email,url,deadline, "pdf":select(defined(pdf.asset)=>pdf.asset->url,localPdf==true=>"/files/profile.pdf"), $slug != "" => { "bio":body[$lang],"department":department[$lang], "seo":seoTitle[$lang],"description":seoDescription[$lang], "education":education[]{"degree":qualification[$lang],"school":institution[$lang],year}, "panels":panels[]{_key,style,"photo":coalesce(photo.asset->url,localImage),"name":title[$lang],"text":body[$lang]}, "location":location[$lang],"beneficiaries":beneficiaries[$lang],"objectives":objectives[$lang],"activities":activities[$lang],"results":results[$lang], "story":select($lang=="ar"=>articlear,articleen)[]{..., _type=="articleImage"=>{"src":asset->url}} }}
+// Query: *[  _type in $types && approved == true && defined(slug.current) && defined(title.en) &&  !(_id in path("drafts.**")) && !(_id in path("versions.**")) &&  ($slug == "" || slug.current == $slug) &&  ($term == "" || [title.en,summary.en,body.en,position.en,emphasis.en,pt::text(articleen)] match $term || tags[] match $term || panels[].title.en match $term || panels[].body.en match $term)] | order(featured desc,order asc,date desc,_id asc)[$start...$end]{ "id":_id,"section":_type,"slug":slug.current,"name":title.en,"intro":summary.en, "alt":imageAlt.en,"photo":coalesce(image.asset->url,localImage), "role":position.en,"prefix":honorific.en,category,date,tags,featured, "author":coalesce(select(author->approved==true=>author->title.en),byline), "authorSlug":select(author->approved==true=>author->slug.current), phoneAlt,latitude,longitude,"eyebrow":eyebrow.en,"emphasis":emphasis.en,target,value,"unit":unit.en,phone,email,url,deadline, "pdf":select(defined(pdf.asset)=>pdf.asset->url,localPdf==true=>"/files/profile.pdf"), $slug != "" => { "bio":body.en,"department":department.en, "seo":seoTitle.en,"description":seoDescription.en, "education":education[]{"degree":qualification.en,"school":institution.en,year}, "panels":panels[]{_key,style,"photo":coalesce(photo.asset->url,localImage),"name":title.en,"text":body.en}, "location":location.en,"beneficiaries":beneficiaries.en,"objectives":objectives.en,"activities":activities.en,"results":results.en, "story":articleen[]{..., _type=="articleImage"=>{"src":asset->url}} }}
 export type PUBLIC_CONTENT_QUERY_RESULT = Array<
   | {
       id: string;
       section: "reports";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -843,22 +831,10 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: null;
       deadline: null;
       pdf: string | "/files/profile.pdf" | null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: null;
       location: null;
@@ -872,32 +848,12 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "team";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
-      role: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      prefix: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      role: string | null;
+      prefix: string | null;
       category: "Board" | "Leadership" | "Staff" | "Volunteer" | null;
       date: string | null;
       tags: null;
@@ -917,37 +873,13 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: string | null;
       deadline: null;
       pdf: null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      department: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
+      department: string | null;
+      seo: string | null;
+      description: string | null;
       education: Array<{
-        degree: Array<{
-          _type: "localized";
-          en?: string;
-          ar?: string;
-        }> | null;
-        school: Array<{
-          _type: "localized";
-          en?: string;
-          ar?: string;
-        }> | null;
+        degree: string | null;
+        school: string | null;
         year: number | null;
       }> | null;
       panels: null;
@@ -962,21 +894,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "programmes";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1007,22 +927,10 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: null;
       deadline: null;
       pdf: null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: null;
       location: null;
@@ -1036,21 +944,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "safeguarding";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1080,22 +976,10 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: null;
       deadline: null;
       pdf: string | null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: null;
       location: null;
@@ -1109,21 +993,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "partners";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1153,22 +1025,10 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: string | null;
       deadline: null;
       pdf: null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: null;
       location: null;
@@ -1182,21 +1042,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "impact";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1220,32 +1068,16 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       emphasis: null;
       target: null;
       value: number | null;
-      unit: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      unit: string | null;
       phone: null;
       email: null;
       url: null;
       deadline: null;
       pdf: null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: null;
       location: null;
@@ -1259,21 +1091,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "slide";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1286,16 +1106,8 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       phoneAlt: null;
       latitude: null;
       longitude: null;
-      eyebrow: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      emphasis: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      eyebrow: string | null;
+      emphasis: string | null;
       target: string | null;
       value: null;
       unit: null;
@@ -1304,22 +1116,10 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: null;
       deadline: null;
       pdf: null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: null;
       location: null;
@@ -1333,21 +1133,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "about";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1380,22 +1168,10 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: null;
       deadline: null;
       pdf: null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: null;
       location: null;
@@ -1409,21 +1185,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "careers";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1446,22 +1210,10 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: string | null;
       deadline: string | null;
       pdf: null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: null;
       location: null;
@@ -1475,21 +1227,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "settings";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1512,22 +1252,10 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: string | null;
       deadline: null;
       pdf: null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: null;
       location: null;
@@ -1541,21 +1269,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "landing";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1568,16 +1284,8 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       phoneAlt: null;
       latitude: null;
       longitude: null;
-      eyebrow: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      emphasis: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      eyebrow: string | null;
+      emphasis: string | null;
       target: string | null;
       value: null;
       unit: null;
@@ -1586,22 +1294,10 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: null;
       deadline: null;
       pdf: null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: Array<{
         _key: string;
@@ -1614,16 +1310,8 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
           | "value"
           | null;
         photo: string | null;
-        name: Array<{
-          _type: "localized";
-          en?: string;
-          ar?: string;
-        }> | null;
-        text: Array<{
-          _type: "localized";
-          en?: string;
-          ar?: string;
-        }> | null;
+        name: string | null;
+        text: string | null;
       }> | null;
       location: null;
       beneficiaries: null;
@@ -1636,21 +1324,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "gallery";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1673,22 +1349,10 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: string | null;
       deadline: null;
       pdf: null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: null;
       location: null;
@@ -1702,21 +1366,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "news";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1730,14 +1382,7 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       date: string | null;
       tags: Array<string> | null;
       featured: boolean | null;
-      author:
-        | Array<{
-            _type: "localized";
-            en?: string;
-            ar?: string;
-          }>
-        | string
-        | null;
+      author: string | null;
       authorSlug: string | null;
       phoneAlt: null;
       latitude: null;
@@ -1752,22 +1397,10 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: null;
       deadline: null;
       pdf: null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: null;
       location: null;
@@ -1811,21 +1444,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "projects";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1848,70 +1469,26 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       url: null;
       deadline: null;
       pdf: null;
-      bio: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      bio: string | null;
       department: null;
-      seo: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      description: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      seo: string | null;
+      description: string | null;
       education: null;
       panels: null;
-      location: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      beneficiaries: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      objectives: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      activities: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      results: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      location: string | null;
+      beneficiaries: string | null;
+      objectives: string | null;
+      activities: string | null;
+      results: string | null;
       story: null;
     }
   | {
       id: string;
       section: "reports";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -1948,32 +1525,12 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "team";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
-      role: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      prefix: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      role: string | null;
+      prefix: string | null;
       category: "Board" | "Leadership" | "Staff" | "Volunteer" | null;
       date: string | null;
       tags: null;
@@ -1998,21 +1555,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "programmes";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -2048,21 +1593,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "safeguarding";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -2097,21 +1630,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "partners";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -2146,21 +1667,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "impact";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -2184,11 +1693,7 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       emphasis: null;
       target: null;
       value: number | null;
-      unit: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      unit: string | null;
       phone: null;
       email: null;
       url: null;
@@ -2199,21 +1704,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "projects";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -2241,21 +1734,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "slide";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -2268,16 +1749,8 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       phoneAlt: null;
       latitude: null;
       longitude: null;
-      eyebrow: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      emphasis: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      eyebrow: string | null;
+      emphasis: string | null;
       target: string | null;
       value: null;
       unit: null;
@@ -2291,21 +1764,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "about";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -2343,21 +1804,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "careers";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -2385,21 +1834,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "settings";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -2427,21 +1864,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "landing";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -2454,16 +1879,8 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       phoneAlt: null;
       latitude: null;
       longitude: null;
-      eyebrow: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      emphasis: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      eyebrow: string | null;
+      emphasis: string | null;
       target: string | null;
       value: null;
       unit: null;
@@ -2477,21 +1894,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "gallery";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -2519,21 +1924,9 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       id: string;
       section: "news";
       slug: string;
-      name: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      intro: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
-      alt: Array<{
-        _type: "localized";
-        en?: string;
-        ar?: string;
-      }> | null;
+      name: string;
+      intro: string | null;
+      alt: string | null;
       photo: string | null;
       role: null;
       prefix: null;
@@ -2547,14 +1940,7 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
       date: string | null;
       tags: Array<string> | null;
       featured: boolean | null;
-      author:
-        | Array<{
-            _type: "localized";
-            en?: string;
-            ar?: string;
-          }>
-        | string
-        | null;
+      author: string | null;
       authorSlug: string | null;
       phoneAlt: null;
       latitude: null;
@@ -2575,7 +1961,7 @@ export type PUBLIC_CONTENT_QUERY_RESULT = Array<
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[\n  _type in $types && approved == true && defined(slug.current) &&\n  ($slug == "" || slug.current == $slug) &&\n  ($term == "" || [title[$lang],summary[$lang],body[$lang],position[$lang],emphasis[$lang],pt::text(select($lang=="ar"=>articlear,articleen))] match $term || tags[] match $term || panels[].title[$lang] match $term || panels[].body[$lang] match $term)\n] | order(featured desc,order asc,date desc,_id asc)[$start...$end]{\n "id":_id,"section":_type,"slug":slug.current,"name":title[$lang],"intro":summary[$lang],\n "alt":imageAlt[$lang],"photo":coalesce(image.asset->url,localImage),\n "role":position[$lang],"prefix":honorific[$lang],category,date,tags,featured,\n "author":coalesce(select(author->approved==true=>author->title[$lang]),byline),\n "authorSlug":select(author->approved==true=>author->slug.current),\n phoneAlt,latitude,longitude,"eyebrow":eyebrow[$lang],"emphasis":emphasis[$lang],target,value,"unit":unit[$lang],phone,email,url,deadline,\n "pdf":select(defined(pdf.asset)=>pdf.asset->url,localPdf==true=>"/files/profile.pdf"),\n $slug != "" => {\n "bio":body[$lang],"department":department[$lang],\n "seo":seoTitle[$lang],"description":seoDescription[$lang],\n "education":education[]{"degree":qualification[$lang],"school":institution[$lang],year},\n "panels":panels[]{_key,style,"photo":coalesce(photo.asset->url,localImage),"name":title[$lang],"text":body[$lang]},\n "location":location[$lang],"beneficiaries":beneficiaries[$lang],"objectives":objectives[$lang],"activities":activities[$lang],"results":results[$lang],\n "story":select($lang=="ar"=>articlear,articleen)[]{..., _type=="articleImage"=>{"src":asset->url}}\n }\n}': PUBLIC_CONTENT_QUERY_RESULT;
+    '*[\n  _type in $types && approved == true && defined(slug.current) && defined(title.en) &&\n  !(_id in path("drafts.**")) && !(_id in path("versions.**")) &&\n  ($slug == "" || slug.current == $slug) &&\n  ($term == "" || [title.en,summary.en,body.en,position.en,emphasis.en,pt::text(articleen)] match $term || tags[] match $term || panels[].title.en match $term || panels[].body.en match $term)\n] | order(featured desc,order asc,date desc,_id asc)[$start...$end]{\n "id":_id,"section":_type,"slug":slug.current,"name":title.en,"intro":summary.en,\n "alt":imageAlt.en,"photo":coalesce(image.asset->url,localImage),\n "role":position.en,"prefix":honorific.en,category,date,tags,featured,\n "author":coalesce(select(author->approved==true=>author->title.en),byline),\n "authorSlug":select(author->approved==true=>author->slug.current),\n phoneAlt,latitude,longitude,"eyebrow":eyebrow.en,"emphasis":emphasis.en,target,value,"unit":unit.en,phone,email,url,deadline,\n "pdf":select(defined(pdf.asset)=>pdf.asset->url,localPdf==true=>"/files/profile.pdf"),\n $slug != "" => {\n "bio":body.en,"department":department.en,\n "seo":seoTitle.en,"description":seoDescription.en,\n "education":education[]{"degree":qualification.en,"school":institution.en,year},\n "panels":panels[]{_key,style,"photo":coalesce(photo.asset->url,localImage),"name":title.en,"text":body.en},\n "location":location.en,"beneficiaries":beneficiaries.en,"objectives":objectives.en,"activities":activities.en,"results":results.en,\n "story":articleen[]{..., _type=="articleImage"=>{"src":asset->url}}\n }\n}': PUBLIC_CONTENT_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

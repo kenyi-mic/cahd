@@ -8,13 +8,14 @@ import {
   uuid,
   withinLimit,
 } from "../_forms";
+import { isDatabaseConfigured } from "@/lib/private";
 
 function ready() {
   return Boolean(
     protectedFormsReady() &&
     process.env.STRIPE_SECRET_KEY &&
     process.env.STRIPE_WEBHOOK_SECRET &&
-    process.env.DATABASE_URL,
+    isDatabaseConfigured()
   );
 }
 
@@ -95,7 +96,7 @@ async function processPost(req: Request) {
     const returnPath = deploymentOrigin() + "/" + lang + "/donate";
     const body = new URLSearchParams({
       mode: "payment",
-      "payment_method_types[0]": "card",
+      "allowed_payment_method_types[0]": "card",
       "line_items[0][quantity]": "1",
       "line_items[0][price_data][currency]": "usd",
       "line_items[0][price_data][product_data][name]": "Donation to CAHD",

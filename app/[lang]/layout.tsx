@@ -24,10 +24,9 @@ export default async function Layout({
   children: React.ReactNode;
   params: Promise<{ lang: string }>;
 }) {
-  const lang = locale((await params).lang),
-    ar = lang === "ar";
+  const lang = locale((await params).lang);
   const names = Object.fromEntries(
-    Object.entries(labels).map(([k, v]) => [k, v[ar ? 1 : 0]]),
+    Object.entries(labels).map(([k, v]) => [k, v[0]]),
   ) as Record<Section, string>;
   const [contacts, landings] = await Promise.all([
     content(lang, "settings").catch(() => []),
@@ -35,7 +34,7 @@ export default async function Layout({
   ]);
   const extra = landings.filter((item) => !Object.hasOwn(labels, item.slug));
   return (
-    <html lang={lang} dir={ar ? "rtl" : "ltr"} suppressHydrationWarning>
+    <html lang={lang} dir="ltr" suppressHydrationWarning>
       <body>
         <script
           dangerouslySetInnerHTML={{
@@ -44,10 +43,10 @@ export default async function Layout({
           }}
         />
         <a className="skip" href="#main">
-          {ar ? "انتقل إلى المحتوى" : "Skip to content"}
+          {"Skip to content"}
         </a>
         <header>
-          <div className="wrap bar" dir="ltr">
+          <div className="wrap bar">
             <Link href={"/" + lang} className="logo">
               <Image
                 src="/images/logo.webp"
@@ -66,11 +65,7 @@ export default async function Layout({
               <div className="foot-logo">
                 CA<span>H</span>D
               </div>
-              <p>
-                {ar
-                  ? "معاً من أجل الصحة والكرامة والتنمية."
-                  : "Together for Health, Dignity and Development."}
-              </p>
+              <p>{"Together for Health, Dignity and Development."}</p>
               {contacts.map(
                 (c) =>
                   c.email && (
@@ -88,11 +83,7 @@ export default async function Layout({
               ] as Section[][]
             ).map((group, i) => (
               <div className="footer-links" key={i}>
-                <strong>
-                  {ar
-                    ? ["عملنا", "الموارد", "شارك معنا"][i]
-                    : ["Our work", "Resources", "Get involved"][i]}
-                </strong>
+                <strong>{["Our work", "Resources", "Get involved"][i]}</strong>
                 {group.map((k) => (
                   <Link key={k} href={"/" + lang + "/" + k}>
                     {landings.find((x) => x.slug === k)?.name || names[k]}
@@ -108,27 +99,25 @@ export default async function Layout({
             ))}
           </div>
           <div className="newsletter">
-            <h3>{ar ? "نشرة المنظمة" : "CAHD newsletter"}</h3>
+            <h3>{"CAHD newsletter"}</h3>
             <Suspense fallback={null}>
               <ActionForm kind="newsletter" lang={lang} />
             </Suspense>
           </div>
           <div className="foot-end">
             <span>
-              © {new Date().getFullYear()} CAHD ·{" "}
-              {ar ? "جنوب السودان" : "South Sudan"}
+              © {new Date().getFullYear()} CAHD · {"South Sudan"}
               {preview ? " · DEMO" : ""}
             </span>
-            <Link href={"/" + lang + "/sign-in"}>
-              {ar ? "دخول الموظفين" : "Staff sign in"}
-            </Link>
-            <Consent ar={ar} />
+            <span>
+              Powered by{" "}
+              <a href="https://www.hypasoftware.com" translate="no">
+                hypasoftware
+              </a>
+            </span>
+            <Consent />
           </div>
-          <small className="photo-credit">
-            {ar
-              ? "صور البرامج توضيحية ومولّدة بالذكاء الاصطناعي."
-              : "Programme photographs are AI-generated illustrations."}
-          </small>
+          
         </footer>
       </body>
     </html>

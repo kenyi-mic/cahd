@@ -1,4 +1,5 @@
 "use client";
+import LanguageSwitch from "./LanguageSwitch";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useRef, useState, useEffect } from "react";
@@ -10,7 +11,6 @@ import {
   UserRound,
   Heart,
   SunMoon,
-  Globe2,
 } from "lucide-react";
 import type { Lang, Section } from "@/data/seed";
 type Props = { lang: Lang; names: Record<Section, string> };
@@ -19,7 +19,7 @@ export default function Nav({ lang, names }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const [menu, open] = useState(false);
-  const ar = lang === "ar";
+
   function close() {
     root.current?.querySelectorAll("details").forEach((d) => (d.open = false));
     open(false);
@@ -76,7 +76,7 @@ export default function Nav({ lang, names }: Props) {
     <div className="navwrap" ref={root}>
       <button
         className="icon mobile"
-        aria-label={ar ? "القائمة" : "Menu"}
+        aria-label={"Menu"}
         ref={toggle}
         onClick={() => open(!menu)}
         aria-expanded={menu}
@@ -86,20 +86,10 @@ export default function Nav({ lang, names }: Props) {
       <nav className={menu ? "open" : ""}>
         {item("home")}
         {group(names.about, ["about", "team"])}
-        {group(ar ? "عملنا" : "Our work", ["programmes", "projects", "impact"])}
+        {group("Our work", ["programmes", "projects", "impact"])}
         {item("news")}
-        {group(ar ? "الموارد" : "Resources", [
-          "reports",
-          "news",
-          "safeguarding",
-          "gallery",
-        ])}
-        {group(ar ? "شارك معنا" : "Get involved", [
-          "partners",
-          "careers",
-          "contact",
-          "donate",
-        ])}
+        {group("Resources", ["reports", "news", "safeguarding", "gallery"])}
+        {group("Get involved", ["partners", "careers", "contact", "donate"])}
       </nav>
       <div className="tools">
         <Link
@@ -112,7 +102,7 @@ export default function Nav({ lang, names }: Props) {
         </Link>
         <button
           className="icon theme"
-          aria-label={ar ? "المظهر" : "Switch theme"}
+          aria-label={"Switch theme"}
           onClick={() => {
             const el = document.documentElement;
             const dark = el.dataset.theme !== "dark";
@@ -124,13 +114,7 @@ export default function Nav({ lang, names }: Props) {
         >
           <SunMoon size={19} />
         </button>
-        <Link
-          onClick={close}
-          href={path.replace(/^\/(en|ar)/, ar ? "/en" : "/ar")}
-        >
-          <Globe2 size={16} />
-          {ar ? "EN" : "AR"}
-        </Link>
+        <LanguageSwitch close={close} />
         <Link
           className="btn gold donate"
           href={"/" + lang + "/donate"}
@@ -145,7 +129,7 @@ export default function Nav({ lang, names }: Props) {
           className="btn signin"
         >
           <UserRound size={17} />
-          {ar ? "دخول" : "Sign in"}
+          {"Sign in"}
         </Link>
       </div>
     </div>

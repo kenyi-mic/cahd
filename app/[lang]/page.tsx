@@ -19,8 +19,7 @@ export async function generateMetadata({ params }: Props) {
   return meta(await single(lang, "landing", "home"), lang);
 }
 export default async function Home({ params }: Props) {
-  const lang = locale((await params).lang),
-    ar = lang === "ar";
+  const lang = locale((await params).lang);
   const [home, programmes, news, impact, slides, projects, reports, headings] =
     await Promise.all([
       single(lang, "landing", "home"),
@@ -36,7 +35,7 @@ export default async function Home({ params }: Props) {
     feature = panels.find((p) => p.style === "feature"),
     intro = headings.find((x) => x.slug === "about");
   const title = (s: string) => headings.find((x) => x.slug === s)?.name;
-  const t = (en: string, arabic: string) => (ar ? arabic : en);
+
   return (
     <>
       <script
@@ -53,7 +52,6 @@ export default async function Home({ params }: Props) {
       />
       <div className="original">
         <Carousel
-          ar={ar}
           slides={[home, ...slides].map((x, i) => (
             <section className="lead-banner" key={x.id}>
               <Photo item={x} hero={i === 0} />
@@ -84,10 +82,10 @@ export default async function Home({ params }: Props) {
                     }
                   >
                     <Compass size={17} />
-                    {t("Explore our work", "استكشف عملنا")}
+                    {"Explore our work"}
                   </Link>
                   <Link className="outline" href={"/" + lang + "/about"}>
-                    {t("About CAHD", "عن المنظمة")}
+                    {"About CAHD"}
                   </Link>
                 </div>
               </div>
@@ -99,16 +97,15 @@ export default async function Home({ params }: Props) {
             <div>
               <div className="kicker">
                 <span className="rule" />
-                {t("Our focus areas", "مجالات تركيزنا")}
+                {"Our focus areas"}
               </div>
-              <h2>{t("Our programmes", "برامجنا")}</h2>
+              <h2>{"Our programmes"}</h2>
             </div>
             <div className="rail-actions">
               <Link className="text-link" href={"/" + lang + "/programmes"}>
-                {t("View all programmes", "عرض كل البرامج")}{" "}
-                <ArrowUpRight size={16} />
+                {"View all programmes"} <ArrowUpRight size={16} />
               </Link>
-              <Rail ar={ar} />
+              <Rail />
             </div>
           </div>
           <Programmes items={programmes} lang={lang} rail />
@@ -121,13 +118,13 @@ export default async function Home({ params }: Props) {
             <div>
               <div className="kicker">
                 <span className="rule" />
-                {t("Who we are", "من نحن")}
+                {"Who we are"}
               </div>
               <h2>{feature.name}</h2>
               <p>{intro?.intro}</p>
               <p>{feature.text}</p>
               <Link href={"/" + lang + "/about"} className="text-link">
-                {t("Meet CAHD", "تعرف على المنظمة")} <ArrowUpRight size={16} />
+                {"Meet CAHD"} <ArrowUpRight size={16} />
               </Link>
             </div>
           </section>
@@ -144,9 +141,9 @@ export default async function Home({ params }: Props) {
         <section className="section resources">
           <div className="kicker">
             <span className="rule" />
-            {t("Explore CAHD", "اكتشف المنظمة")}
+            {"Explore CAHD"}
           </div>
-          <h2>{t("From the organization", "من المنظمة")}</h2>
+          <h2>{"From the organization"}</h2>
           {news.length > 0 && <Cards items={news} lang={lang} />}
           <div className="resource-grid">
             <Documents items={reports} lang={lang} />

@@ -30,7 +30,6 @@ export async function generateMetadata(props: Props) {
 }
 export default async function Detail(props: Props) {
   const { lang, s, item: x } = await load(props),
-    ar = lang === "ar",
     team = s === "team",
     blog = s === "news";
   if (s === "programmes")
@@ -41,11 +40,11 @@ export default async function Detail(props: Props) {
           <div className="reading">
             <div className="kicker">
               <span className="rule" />
-              {ar ? "نظرة عامة على البرنامج" : "Programme overview"}
+              {"Programme overview"}
             </div>
             <p>{x.bio}</p>
             <Link className="primary" href={"/" + lang + "/contact"}>
-              {ar ? "تواصل مع فريقنا" : "Contact our team"}
+              {"Contact our team"}
             </Link>
           </div>
         </section>
@@ -60,7 +59,7 @@ export default async function Detail(props: Props) {
   return (
     <article className="wrap block">
       <Link className="more" href={"/" + lang + "/" + s}>
-        ← {labels[s as Section][ar ? 1 : 0]}
+        ← {labels[s as Section][0]}
       </Link>
       {blog && (
         <script
@@ -162,23 +161,16 @@ export default async function Detail(props: Props) {
               x[k] && (
                 <div key={k} className="panel">
                   <h3>
-                    {ar
-                      ? [
-                          "الموقع",
-                          "المستفيدون",
-                          "الأهداف",
-                          "الأنشطة",
-                          "النتائج",
-                          "الموعد النهائي",
-                        ][i]
-                      : [
-                          "Location",
-                          "People served",
-                          "Objectives",
-                          "Activities",
-                          "Results",
-                          "Closing date",
-                        ][i]}
+                    {
+                      [
+                        "Location",
+                        "People served",
+                        "Objectives",
+                        "Activities",
+                        "Results",
+                        "Closing date",
+                      ][i]
+                    }
                   </h3>
                   <p>{x[k]}</p>
                 </div>
@@ -186,7 +178,7 @@ export default async function Detail(props: Props) {
           )}
           {!!x.education?.length && (
             <div className="panel">
-              <h2>{ar ? "المؤهلات العلمية" : "Education"}</h2>
+              <h2>{"Education"}</h2>
               {x.education.map((e, i) => (
                 <p key={i}>
                   <b>{e.degree}</b>
@@ -199,12 +191,12 @@ export default async function Detail(props: Props) {
           <div className="actions">
             {pdf && (
               <a className="btn" href={pdf}>
-                {ar ? "تحميل" : "Download"} PDF
+                {"Download"} PDF
               </a>
             )}
             {link(x.url) && (
               <a className="btn" href={link(x.url)}>
-                {ar ? "زيارة الرابط" : "Visit link"} ↗
+                {"Visit link"} ↗
               </a>
             )}
             {x.tags?.map((t) => (
@@ -221,7 +213,7 @@ export default async function Detail(props: Props) {
       </div>
       {more.length > 0 && (
         <section className="block">
-          <h2>{ar ? "المزيد من الأخبار" : "More stories"}</h2>
+          <h2>{"More stories"}</h2>
           <Cards lang={lang} items={more} />
         </section>
       )}

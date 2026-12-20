@@ -17,6 +17,11 @@ const config = {
   },
   async redirects() {
     return [
+      {
+        source: "/ar/:path*",
+        destination: "/en/:path*?translate=ar",
+        permanent: false,
+      },
       { source: "/", destination: "/en", permanent: false },
       { source: "/admin/:path*", destination: "/studio", permanent: false },
       {

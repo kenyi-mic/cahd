@@ -1,13 +1,7 @@
 "use client";
 import { useState, useEffect, type ReactNode } from "react";
 import { MapPin, ChevronRight, Pause, Play } from "lucide-react";
-export default function Carousel({
-  slides,
-  ar,
-}: {
-  slides: ReactNode[];
-  ar: boolean;
-}) {
+export default function Carousel({ slides }: { slides: ReactNode[] }) {
   const [index, set] = useState(0),
     [paused, pause] = useState(false),
     [hover, hold] = useState(false);
@@ -43,10 +37,10 @@ export default function Carousel({
       <div className="hero-bottom">
         <span className="location">
           <MapPin size={15} />
-          {ar ? "جمهورية جنوب السودان" : "Republic of South Sudan"}
+          {"Republic of South Sudan"}
         </span>
         {n > 1 && (
-          <div className="pager" dir="ltr">
+          <div className="pager">
             <span className="slide-num">
               {String((index % n) + 1).padStart(2, "0")}{" "}
               <b>/ {String(n).padStart(2, "0")}</b>
@@ -54,7 +48,7 @@ export default function Carousel({
             {slides.map((_, i) => (
               <button
                 key={i}
-                aria-label={(ar ? "عرض الشريحة " : "Show slide ") + (i + 1)}
+                aria-label={"Show slide " + (i + 1)}
                 aria-current={i === index % n}
                 onClick={() => {
                   pause(true);
@@ -66,7 +60,7 @@ export default function Carousel({
             ))}
             <button
               className="cycle"
-              aria-label={ar ? "الشريحة التالية" : "Next slide"}
+              aria-label={"Next slide"}
               onClick={() => {
                 pause(true);
                 set((index + 1) % n);
@@ -76,7 +70,7 @@ export default function Carousel({
             </button>
             <button
               className="cycle"
-              aria-label={ar ? "إيقاف أو تشغيل" : "Pause or resume"}
+              aria-label={"Pause or resume"}
               aria-pressed={paused}
               onClick={() => pause(!paused)}
             >

@@ -9,7 +9,7 @@ declare global {
 }
 const key = "cahd-analytics-v2",
   id = process.env.NEXT_PUBLIC_GA_ID;
-export default function Consent({ ar }: { ar: boolean }) {
+export default function Consent() {
   const path = usePathname();
   const [choice, set] = useState("loading");
   const allowed =
@@ -85,18 +85,16 @@ export default function Consent({ ar }: { ar: boolean }) {
   return (
     <>
       <button className="plain" onClick={() => choose("ask")}>
-        {ar ? "إعدادات التحليلات" : "Analytics settings"}
+        {"Analytics settings"}
       </button>
       {choice === "ask" && (
         <aside className="consentbox">
-          {ar
-            ? "هل تسمح باستخدام تحليلات جوجل لقياس زيارات الموقع؟"
-            : "Allow Google Analytics cookies to measure website visits?"}{" "}
+          {"Allow Google Analytics cookies to measure website visits?"}{" "}
           <button className="btn" onClick={() => choose("yes")}>
-            {ar ? "نعم" : "Allow"}
+            {"Allow"}
           </button>{" "}
           <button className="btn" onClick={() => choose("no")}>
-            {ar ? "رفض" : "Decline"}
+            {"Decline"}
           </button>
         </aside>
       )}

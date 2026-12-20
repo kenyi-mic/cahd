@@ -44,7 +44,7 @@ type Overview = { live: number; review: number; drafts: number; recent: Row[] };
 const types = sections.map((s) => s.id);
 const query = `{
  "live":count(*[_type in $types && approved && !(_id in path("drafts.**")) && !(_id in path("versions.**"))]),
- "review":count(*[_type in $types && !coalesce(approved,false) && !(_id in path("drafts.**"))]),
+ "review":count(*[_type in $types && !coalesce(approved,false) && !(_id in path("versions.**")) && !(_id in path("drafts.**"))]),
  "drafts":count(*[_type in $types && _id in path("drafts.**")]),
  "recent":*[_type in $types] | order(_updatedAt desc)[0...8]{_id,_type,"name":title.en,approved}
 }`;
@@ -73,7 +73,7 @@ const actions = [
 const metrics = [
   ["live", "Approved & published", CheckCircle2],
   ["drafts", "Drafts", FilePenLine],
-  ["review", "Published · awaiting approval", Clock3],
+  ["review", "Published · hidden from website", Clock3],
 ] as const;
 function status(row: Row) {
   return row._id.startsWith("drafts.")
@@ -365,8 +365,9 @@ export default function Dashboard() {
         <footer>
           <Info size={17} />
           <span>
-            Use Content to browse, edit, unpublish or delete records. Check both
-            translations and clear each item before publishing.
+            Use Content to browse, edit, unpublish or delete records. Write in
+            English. For items marked Review, enable “Cleared for the public
+            website” and publish again after checking permissions.
           </span>
         </footer>
       </div>

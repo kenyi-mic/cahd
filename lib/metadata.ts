@@ -9,7 +9,6 @@ export function meta(item: Entry, lang: Lang, path = "") {
     description,
     alternates: {
       canonical: "/" + lang + path,
-      languages: { en: "/en" + path, ar: "/ar" + path },
     },
     openGraph: {
       title,

@@ -2,15 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import "leaflet/dist/leaflet.css";
 import { MapPin } from "lucide-react";
-export default function ContactMap({
-  lat,
-  lon,
-  ar,
-}: {
-  lat: number;
-  lon: number;
-  ar: boolean;
-}) {
+export default function ContactMap({ lat, lon }: { lat: number; lon: number }) {
   const target = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
   const coords = lat + "," + lon;
@@ -54,11 +46,7 @@ export default function ContactMap({
         });
         L.marker(point, { icon, title: "CAHD" })
           .addTo(map)
-          .bindPopup(
-            ar
-              ? "CAHD · نياكورون ويست إكستنشن، المربع 3، جوبا"
-              : "CAHD · Nyakuron West Extension, Block 3, Juba",
-          );
+          .bindPopup("CAHD · Nyakuron West Extension, Block 3, Juba");
       })
       .catch(() => {
         if (!stopped) setFailed(true);
@@ -67,32 +55,24 @@ export default function ContactMap({
       stopped = true;
       map?.remove();
     };
-  }, [ar, lat, lon]);
+  }, [lat, lon]);
   return (
     <section className="office">
-      <h2>{ar ? "موقعنا" : "Find us"}</h2>
+      <h2>{"Find us"}</h2>
       <div className="officeMap">
         <div
           ref={target}
           inert={failed}
-          dir="ltr"
+
           className="contact-map-canvas"
-          aria-label={ar ? "مكتب جوبا" : "CAHD Juba office"}
+          aria-label={"CAHD Juba office"}
         />
         {failed && (
           <div className="mapFallback">
             <MapPin size={32} />
-            <strong>{ar ? "مكتب جوبا" : "CAHD Juba office"}</strong>
-            <p>
-              {ar
-                ? "نياكورون ويست إكستنشن، المربع 3، جوبا"
-                : "Nyakuron West Extension, Block 3, Juba"}
-            </p>
-            <small>
-              {ar
-                ? "تعذّر عرض الخريطة. افتح الرابط أدناه."
-                : "Map unavailable. Open the directions below."}
-            </small>
+            <strong>{"CAHD Juba office"}</strong>
+            <p>{"Nyakuron West Extension, Block 3, Juba"}</p>
+            <small>{"Map unavailable. Open the directions below."}</small>
           </div>
         )}
       </div>
@@ -104,7 +84,7 @@ export default function ContactMap({
           className="text-link"
           href={"https://www.google.com/maps/dir/?api=1&destination=" + coords}
         >
-          {ar ? "الاتجاهات" : "Get directions"} ↗
+          {"Get directions"} ↗
         </a>
         <a
           className="text-link"
@@ -119,7 +99,7 @@ export default function ContactMap({
             lon
           }
         >
-          {ar ? "عرض على خريطة الشارع المفتوحة" : "View on OpenStreetMap"} ↗
+          {"View on OpenStreetMap"} ↗
         </a>
       </div>
     </section>

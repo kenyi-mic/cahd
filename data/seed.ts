@@ -18,7 +18,7 @@ export const labels = {
   settings: ["Contact channels", "قنوات التواصل"],
 };
 export type Section = keyof typeof labels;
-export type Lang = "en" | "ar";
+export type Lang = "en";
 const tr = ([en, ar]: string[]) => ({ _type: "localized", en, ar });
 const base = (
   type: string,
@@ -130,22 +130,13 @@ function highlights(slug: string) {
   ];
 }
 export const seed = [
-  ...slides
-    .slice(1)
-    .map((x, i) => ({
-      ...base(
-        "slide",
-        i ? "livelihoods" : "water",
-        x.title,
-        x.sub,
-        "Feature",
-        i,
-      ),
-      localImage: "/images/" + x.image + ".webp",
-      eyebrow: tr(x.tag),
-      emphasis: tr(x.em),
-      target: i ? "livelihoods-and-resilience" : "water-sanitation-and-hygiene",
-    })),
+  ...slides.slice(1).map((x, i) => ({
+    ...base("slide", i ? "livelihoods" : "water", x.title, x.sub, "Feature", i),
+    localImage: "/images/" + x.image + ".webp",
+    eyebrow: tr(x.tag),
+    emphasis: tr(x.em),
+    target: i ? "livelihoods-and-resilience" : "water-sanitation-and-hygiene",
+  })),
 
   ...Object.entries(headings).map(([slug, p], i) => ({
     ...base("landing", slug, p.title, p.summary, "Page", i),

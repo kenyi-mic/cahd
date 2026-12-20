@@ -74,7 +74,7 @@ export const collections = Object.keys(labels).filter(
   (k) => !["home", "contact", "search", "donate", "settings"].includes(k),
 );
 export function locale(lang: string): Lang {
-  if (lang !== "en" && lang !== "ar") notFound();
+  if (lang !== "en") notFound();
   return lang;
 }
 export const content = cache(
@@ -87,7 +87,6 @@ export const content = cache(
     limit = 13,
   ) => {
     const params = {
-      lang,
       types: section === "search" ? ["landing", ...collections] : [section],
       slug,
       term: q
@@ -106,7 +105,9 @@ export const content = cache(
     let values: unknown;
     if (client)
       values = await client.fetch(PUBLIC_CONTENT_QUERY, params, {
-        next: { revalidate: 60, tags: ["public-content"] },
+        ...(section === "news" || section === "search"
+          ? { cache: "no-store" as const }
+          : { next: { revalidate: 60, tags: ["public-content"] } }),
       });
     else {
       const { evaluate, parse } = await import("groq-js");

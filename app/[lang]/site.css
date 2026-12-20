@@ -726,3 +726,10 @@ footer {
 .carousel .hero {
   padding-block-end: 83px;
 }
+
+.translation {position:relative}
+.translation button {display:flex;gap:5px;align-items:center;font:inherit;color:inherit;background:none;border:0;padding:6px 0}
+.translation small {position:absolute;top:100%;inset-inline-end:0;width:165px;background:#132746;color:white;padding:10px;border-radius:8px}
+html[dir=rtl] body {letter-spacing:normal}
+html[dir=rtl] .foot-logo {direction:ltr;width:fit-content}
+@media(max-width:640px){.translation svg{display:none}}

@@ -31,8 +31,9 @@ test("Demo staff and stories never enter the seed", () => {
   );
   assert.equal(new Set(seed.map((x) => x._id)).size, seed.length);
 });
-test("All section headings support both locales", async () => {
-  for (const lang of ["en", "ar"]) {
+test("All section headings have English copy", async () => {
+  {
+    const lang = "en";
     const pages = await read({ types: ["landing"], lang, end: 100 });
     assert.equal(pages.length, 14);
     assert.ok(pages.every((p) => p.name && p.intro));
@@ -42,8 +43,8 @@ test("A team detail resolves qualifications while lists omit them", async () => 
   const list = await read();
   assert.equal(list.length, 5);
   assert.equal(list[0].education, undefined);
-  const [detail] = await read({ slug: "demo-1", lang: "ar" });
-  assert.equal(detail.role, "المدير التنفيذي");
+  const [detail] = await read({ slug: "demo-1" });
+  assert.equal(detail.role, "Executive Director");
   assert.equal(detail.education[0].year, 2021);
 });
 test("Unapproved posts are excluded and deleting a post removes it from search", async () => {
@@ -106,8 +107,9 @@ test("Report round trip needs the private key", () => {
     payload,
   );
 });
-test("Original About, safeguarding and opportunity sections remain bilingual", async () => {
-  for (const lang of ["en", "ar"]) {
+test("About, safeguarding and opportunity sections retain English content", async () => {
+  {
+    const lang = "en";
     for (const [slug, counts] of Object.entries({
       about: { text: 4, value: 10, objective: 18 },
       partners: { text: 4, partner: 6, opportunity: 6 },
@@ -140,4 +142,34 @@ test("Homepage slide destinations and Juba contact details survive projection", 
   const [office] = await read({ types: ["settings"] });
   assert.equal(office.phoneAlt, "+211911858609");
   assert.deepEqual([office.latitude, office.longitude], [4.843864, 31.574426]);
+});
+test("English news reaches the home rail, search and detail only after clearance", async () => {
+  const story = [
+    { _type: "block", children: [{ _type: "span", text: "Outreach" }] },
+  ];
+  const post = {
+    _type: "news",
+    _id: "post",
+    title: { en: "Juba" },
+    slug: { current: "juba" },
+    summary: { en: "Update" },
+    articleen: story,
+    approved: true,
+  };
+  const data = [
+    post,
+    { ...post, _id: "drafts.other" },
+    { ...post, _id: "versions.release.other" },
+    { ...post, _id: "pending", approved: false },
+    { ...post, _id: "missing", slug: null },
+  ];
+  const options = { types: ["news"] };
+  for (const args of [{ end: 3 }, { term: "Outreach*" }, { slug: "juba" }]) {
+    const results = await read({ ...options, ...args }, data);
+    assert.deepEqual(
+      results.map((x) => x.id),
+      ["post"],
+    );
+    if (args.slug) assert.deepEqual(results[0].story, story);
+  }
 });

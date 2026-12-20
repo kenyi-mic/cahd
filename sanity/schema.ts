@@ -143,7 +143,7 @@ export const sections: Section[] = [
     id: "gallery",
     title: "Photo and video gallery",
     description:
-      "Choose an approved photo or video and describe it in both languages.",
+      "Choose an approved photo or video and describe it in English.",
     categories: ["Photo", "Video"],
   },
   {
@@ -168,10 +168,8 @@ function translated(
     validation: (r) =>
       required
         ? r.required().custom((v) => {
-            const t = v as { en?: string; ar?: string };
-            return t?.en?.trim() && t.ar?.trim()
-              ? true
-              : "Enter both translations";
+            const t = v as { en?: string };
+            return t?.en?.trim() ? true : "Enter the English text";
           })
         : r,
   });
@@ -279,8 +277,8 @@ function fieldsFor(section: Section): FieldDefinition[] {
       ...["en", "ar"].map((lang) =>
         defineField({
           name: "article" + lang,
-          title:
-            lang === "en" ? "Rich article · English" : "Rich article · العربية",
+          title: "Rich article",
+          hidden: lang === "ar",
           type: "array",
           of: [{ type: "block" }, { type: "articleImage" }],
           group: "story",
@@ -424,9 +422,17 @@ function fieldsFor(section: Section): FieldDefinition[] {
       name: "approved",
       title: "Cleared for the public website",
       description:
-        "Enable after checking facts, both translations, consent, permissions and public release of attachments. Click Publish to make it visible.",
+        "Check facts, consent and file permissions first. Turn this on and click Publish to show the entry. Publishing with it off hides the entry.",
       type: "boolean",
-      group: "review",
+      group: ["story", "review"],
+      validation: (rule) =>
+        rule
+          .custom(
+            (value) =>
+              value === true ||
+              "Hidden from the website. Turn on clearance and publish to display this item.",
+          )
+          .warning(),
       initialValue: false,
     }),
   ];
@@ -437,7 +443,13 @@ export const schemaTypes = [
     type: "object",
     fields: [
       { name: "en", title: "English", type: "text", rows: 2 },
-      { name: "ar", title: "العربية", type: "text", rows: 2 },
+      {
+        name: "ar",
+        title: "Legacy Arabic",
+        hidden: true,
+        type: "text",
+        rows: 2,
+      },
     ],
   }),
   defineType({
@@ -519,23 +531,14 @@ export const schemaTypes = [
           if (
             doc?.approved &&
             section.id === "news" &&
-            !(
-              (doc.body as { en?: string })?.en &&
-              (doc.body as { ar?: string })?.ar
-            ) &&
-            !(
-              Array.isArray(doc.articleen) &&
-              doc.articleen.length &&
-              Array.isArray(doc.articlear) &&
-              doc.articlear.length
-            )
+            !(doc.body as { en?: string })?.en?.trim() &&
+            !(Array.isArray(doc.articleen) && doc.articleen.length)
           )
-            return "Write a story in both languages";
+            return "Write the English story in Main text or Rich article.";
           if (doc?.approved && doc.image) {
-            const alt = doc.imageAlt as
-              { en?: string; ar?: string } | undefined;
-            if (!alt?.en?.trim() || !alt.ar?.trim())
-              return "Add an English and Arabic image description before approving this entry.";
+            const alt = doc.imageAlt as { en?: string } | undefined;
+            if (!alt?.en?.trim())
+              return "Add an English image description before approving this entry.";
           }
           if (
             doc?.approved &&
@@ -557,7 +560,7 @@ export const schemaTypes = [
           return {
             title: title || "Untitled entry",
             subtitle:
-              (approved ? "Cleared" : "Awaiting review") +
+              (approved ? "Cleared" : "Hidden from website") +
               " · " +
               (category || section.title),
             media,
