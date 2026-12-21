@@ -725,10 +725,8 @@ async function processPost(req: Request) {
         ? data.message.trim()
         : "";
 
-    // ========================================================
-    // VALIDATE FORM INPUT
-    // ========================================================
-
+   
+    
     const emailPattern =
       /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
